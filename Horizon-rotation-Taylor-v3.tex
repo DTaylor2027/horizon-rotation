@@ -1,0 +1,496 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.88in,top=.93in,bottom=.89in,headheight=15pt,headsep=18pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{HTML}{152C42}\definecolor{accent}{HTML}{006960}
+\definecolor{grayblue}{HTML}{486079}\definecolor{cloud}{HTML}{ECF5F3}
+\hypersetup{pdftitle={Horizon rotation and photon-ring periods under four pointwise energy conditions},pdfauthor={Dylan Taylor},pdfsubject={Mathematical relativity. Preprint, version 3},pdfkeywords={general relativity, energy conditions, black holes, photon rings, interval arithmetic},pdfdisplaydoctitle=true,colorlinks=true,urlcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}HORIZON ROTATION\quad\textcolor{accent}{/}\quad EFFECTIVE EINSTEIN SOURCE}
+\fancyhead[R]{\sffamily\small\color{grayblue}22 December 2026}
+\fancyfoot[L]{\sffamily\small\color{grayblue}Dylan Taylor\quad\textcolor{accent}{/}\quad Preprint}
+\fancyfoot[R]{\sffamily\small\color{grayblue}Version 3 \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}\small #1}\par\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{ink}#1}\par\nopagebreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\colorbox{cloud}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\e}{\varepsilon}\newcommand{\dd}{\mathrm d}\newcommand{\HH}{\mathcal H}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,$\,$#1}}
+\newcommand{\exr}{\operatorname{exprel}}
+\renewcommand\arraystretch{1.15}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\raggedbottom
+\begin{document}
+\color{ink}
+
+\head{01 \quad MATHEMATICAL RELATIVITY}{Horizon rotation and photon-ring periods\\under four pointwise energy conditions}
+{\sffamily\large\bfseries Dylan Taylor}\hfill{\sffamily\small\href{https://orcid.org/0009-0002-2407-2482}{ORCID 0009-0002-2407-2482}}\par
+\vspace{-3pt}{\sffamily\color{grayblue}\small Independent researcher}
+
+\sub{Abstract}
+We construct stationary, axisymmetric, asymptotically flat metrics for which the period $T_{\min}$ of the fastest equatorial photon ring is shorter than its proper circumference $L_{\rm ph}$ in units with $c=1$, even when the horizon linear velocity is below unity. Each has a smooth nondegenerate event horizon relative to the chosen end. The effective stress $T_{ab}=G_{ab}/(8\pi)$ satisfies the null, weak, dominant and strong energy conditions on the exterior and through a second Killing horizon, down to an open coordinate cutoff $0.00019996\,r_H$ inside the outer horizon.
+
+The two observables have different first variations about extremal Kerr. At every allowed positive amplitude a unique parameter gives $v_H=1$ while the period inequality still fails. The proof uses interval arithmetic in the extremal limit for existence and over a finite parameter range for explicit bounds. The relative period deficits in three examples are of order $10^{-7}$ to $10^{-6}$. No dynamical matter model, complete interior or spacetime stability is established.
+
+\sub{Two questions and a distinction}
+Herdeiro and Radu [1] conjecture a bound on $v_H$, the product of the horizon angular velocity and the largest axial radius on a horizon section. They assume physically acceptable matter. We ask how much follows from the four pointwise energy conditions alone. The previous version [4] gives $v_H>1$ and $T_{\min}<L_{\rm ph}$ together. This revision uses a different metric family to separate the two inequalities.
+
+Peng and Liu [2, Eqs.~(16)--(19)] relate the minimum period to the proper circumference at the fastest ring. Immediately after (19) they credit Newton and Peng [their Ref.~21, in preparation] with counterexamples under a local ring-density hypothesis and leave the standard energy-condition case open. At the ring let $N_*$ be the lapse and $v_*$ the angular velocity of frame dragging times the local axial radius. We also set Newton's constant to unity. Then
+\[
+ \frac{L_{\rm ph}}{T_{\min}}=v_*+N_*,
+ \qquad g(\xi,\xi)=(1-v_*)^2-N_*^2,\qquad
+ \xi=\partial_t+g_{\phi\phi}^{-1/2}\partial_\phi .
+\]
+\callout{The two bounds test different properties of the geometry. One example has $v_*>1$ and $g(\xi,\xi)>0$. Another has $v_*<v_H<1$ and $g(\xi,\xi)<0$. In both, $v_*+N_*>1$.}
+
+The time coordinate is normalized at infinity. Neither ratio measures the speed of a material point in a local inertial frame. The result concerns equatorial circular motion and an effective stress on a specified manifold.
+
+\newpage
+\head{02 \quad STATEMENT}{The family and its two first variations}
+\textbf{Theorem 1 (computer-assisted, conditional on Section 7).} Use the metric and exact coefficients in Sections 3 and 11, signature $(-+++)$, and outer horizon radius coordinate $r_H=1$. Let
+\[
+ 0<\e\le 1.6\times10^{-4},\quad
+ 0<\nu\le\min(\e/23,\,6.4\times10^{-6}),\qquad
+ \mathcal M=\mathbb R_V\times(-0.00019996,\infty)_z\times S^2.
+\]
+The regular ingoing chart defines a smooth stationary, axisymmetric, circular, equatorially symmetric metric on $\mathcal M$. It has a regular future null infinity for the exterior end. The surface $z=0$ is its future event horizon and a nondegenerate Killing horizon. A second simple Killing horizon lies inside the stated domain.
+
+On $\mathcal M$ the effective source $T_{ab}=G_{ab}/(8\pi)$ satisfies the null, weak, dominant and strong energy conditions. It is of Hawking--Ellis type I off the horizons with $\rho>|p_i|$ and $\rho+\sum_i p_i>0$, and of type II on them. The exterior equatorial circular null orbit minimizing $2\pi/|\Omega|$ in asymptotic time is unique up to isometries, lies at $0<z_*<\nu$ and is radially unstable within the equator. With $\lambda=\nu/\e$ the estimates are
+\begin{align*}
+ \log(L_{\rm ph}/T_{\min}) &>0.0008\,\e &&\text{throughout},\\
+ \min\{\log v_H,\log(L_{\rm ph}/T_{\min})\}&>0.0030\,\e &&(\lambda\le1/30),\\
+ \log v_H &<-0.0016\,\e &&(\lambda=1/23,\ \e\le0.0001472).
+\end{align*}
+For $\lambda\le1/1000,\ \e\le10^{-4}$ the second lower bound improves to $0.0193\,\e$. At each allowed amplitude there is exactly one $\lambda_c$ with $v_H=1$ and $\log(L_{\rm ph}/T_{\min})>0.00247\e$ there (Appendix A).
+
+\sub{Why the separation occurs}
+Write $c_0=0.02010932896\ldots$ as defined in Section 9. For any fixed $\lambda>0$, the extremal limit gives
+\[
+ \log v_H=(c_0-\lambda/2)\e+O(\e^2),\quad
+ \log(L_{\rm ph}/T_{\min})=(c_0-\sqrt3\,\lambda/4)\e+O(\e^2).
+\]
+The different slopes come from the radial displacement of the ring. Thus $2c_0<\lambda<4c_0/\sqrt3$ separates the signs for small positive $\e$. Section 7 proves small-amplitude existence on each such ray. The explicit range above uses the full interval runs.
+\par\smallskip\begingroup\setlength{\unitlength}{1pt}\sffamily\footnotesize
+\begin{picture}(464,114)
+\put(147.37,18){\color{cloud}\rule{124.44pt}{86pt}}
+\color{grayblue}\linethickness{.3pt}
+\put(43,61){\line(1,0){300}}\put(43,18){\line(0,1){86}}
+\put(3,98){\makebox(32,6)[r]{$+5$}}\put(3,58){\makebox(32,6)[r]{$0$}}\put(3,18){\makebox(32,6)[r]{$-5$}}
+\put(40,101.5){\line(1,0){6}}\put(40,20.5){\line(1,0){6}}
+\put(43,18){\line(1,0){300}}
+\put(43.00,15){\line(0,1){3}}\put(43.00,4){\makebox(0,7){$0.035$}}
+\put(143.00,15){\line(0,1){3}}\put(143.00,4){\makebox(0,7){$0.040$}}
+\put(243.00,15){\line(0,1){3}}\put(243.00,4){\makebox(0,7){$0.045$}}
+\put(343.00,15){\line(0,1){3}}\put(343.00,4){\makebox(0,7){$0.050$}}
+\put(358,3){$\lambda=\nu/\e$}
+\linethickness{1.3pt}
+\color{accent}\qbezier(43,101.13)(193,74.82)(343,48.52)\put(351,48.52){\makebox(108,0)[l]{Ring ratio $L_{\rm ph}/T_{\min}$}}\put(271.81,61){\circle*{4}}
+\color{ink}\qbezier(43,82.14)(193,51.76)(343,21.39)\put(351,21.39){\makebox(108,0)[l]{Horizon speed}}\put(147.37,61){\circle*{4}}
+\color{ink}\put(351,96){First variation}\put(351,84){in units of $10^{-3}$}
+\end{picture}\par\endgroup
+{\small\textbf{Figure 1.} Logarithmic slopes at $\e=0$. In the shaded interval the horizon linear velocity decreases while $L_{\rm ph}/T_{\min}$ increases. The finite bounds use a separate estimate.\par}
+
+\newpage
+\head{03 \quad CONSTRUCTION}{A circular metric with a constant leading shift coefficient}
+Let $r=1+z$, $s=1/r$, $\mu=\cos\theta$, $q=1-\mu^2$, with $\phi$ of period $2\pi$. Fix
+\[
+ \sigma=1/20,\quad \gamma=1.03792,\quad \omega_0=0.08221,\quad
+ \tau=\gamma\e,\quad a=\sqrt{1-2\tau-\nu},\quad M=1+(\tau-\nu)/2.
+\]
+Use the background functions
+\begin{align*}
+ R&=r^2+a^2,\quad \Sigma=r^2+a^2\mu^2,\quad m=M-\frac{9\tau}{4r+2},\\
+ \Delta&=z^2\left(1-\frac{2\tau}{2r+1}\right)+\nu z=R-2rm,\qquad
+ D=R^2-a^2q\Delta=R\Sigma+2a^2qrm,\\
+ W_s&=a(R-\Delta)/D,\qquad
+ t_c=1+\tfrac23\log((z+\sigma)/r).
+\end{align*}
+Here $t_c$ is a polynomial argument, distinct from the time $t$. Evaluate the polynomials $\psi_X$ of Section 11 at $(t_c,\mu)$ unless other arguments are shown. Define
+\begin{align*}
+ b&=\psi_B/r^2,\qquad w=\psi_w/r^2,\qquad
+ f=\frac{\psi_f}{r^2(z+\sigma)^2},\qquad \alpha=\e\psi_a/r^2,\\
+ \omega&=\omega_0/r^3+z\psi_o/r^4,\\
+ h&=\frac{\psi_W}{r^4(z+\sigma)}
+      -s^5(1-s)^{12}\big[\psi_W(1,\mu)-0.70048473\big].
+\end{align*}
+The potentials and the metric away from the axes and roots of $\Delta$ are
+\begin{align*}
+ B&=\tfrac12\log\Sigma+\e b,\qquad U=B-\tfrac12\log D+\e\Delta f,\\
+ P&=\tfrac12\log(qD/\Sigma)+\e(b+qw),\qquad W=W_s+\e(\omega+\Delta h),\\
+ g&=-e^{2U}\Delta\,\dd t^2
+ +e^{2B}\left(e^{2\alpha}\frac{\dd z^2}{\Delta}+\dd\theta^2\right)
+ +e^{2P}(\dd\phi-W\dd t)^2. \tag{1}
+\end{align*}
+
+\sub{What the correction does}
+The constant in $h$ equals $\psi_W(1,0)$ exactly. The subtraction vanishes on the equator at every radius, and to order twelve at the outer horizon for every latitude. It replaces the latitude-dependent $r^{-3}$ coefficient in $W$ by a constant. The stress test uses the corrected metric throughout, including off the equator. The radial functions remain nonzero out to infinity, so the asymptotics require a direct argument.
+
+\newpage
+\begingroup\setlength{\parskip}{3.8pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\head{04 \quad GEOMETRY}{The horizons and the exterior end}
+Put $H_i=e^\alpha R$, $W_c=W_s(z,0)+\e\omega$ and $D_e=D(z,0)$, evaluating at $\mu=0$. Define
+\[
+ Z=\frac{W-W_c}{\Delta}
+   =-\frac{a^3(R-\Delta)\mu^2}{D D_e}+\e h,\quad
+ \dd V=\dd t+H_i\,\dd z/\Delta,\quad
+ \dd\psi=\dd\phi+H_iW_c\,\dd z/\Delta .
+\]
+Write $\exr X=(e^X-1)/X$, with value one at zero. After cancellation (1) becomes
+\begin{align*}
+ g={}&-e^{2U}\Delta\,\dd V^2+2e^{2U}H_i\,\dd V\dd z+A_z\,\dd z^2
+ +e^{2B}\dd\theta^2+e^{2P}(\dd\psi-W\dd V+H_i Z\dd z)^2,\\
+ A_z={}&-e^{2B+2\alpha}\left[2\e f\,\exr(2\e\Delta f)
+                 +\frac{a^2q}{D}e^{2\e\Delta f}\right]. \tag{2}
+\end{align*}
+Here $m>0$, $D\ge R\Sigma>0$, $z+\sigma>0$. In $(V,z,\theta,\psi)$ the determinant is $-e^{2(U+2B+P+\alpha)}$. Near an axis use $x+iy=\sqrt q\,e^{i\psi}$. The coefficient $e^{2P}/q$ equals $e^{2B}$ at $q=0$, so $[e^{2B}/(1-q)-e^{2P}/q]/q$ is smooth. The cross terms contain $q\,\dd\psi=x\,\dd y-y\,\dd x$. This removes the polar degeneracy even at either root. The signature follows by continuity.
+
+The factor $\Delta/z=\nu+z(1-2\tau/(3+2z))$ is strictly increasing (derivative $>0.999$) and changes sign in $(-2\nu,0)$. On a root $z_i$, $k_i=\partial_V+W_c(z_i)\partial_\psi$ has dual $e^{2U}H_i\,\dd z$. Differentiating its norm gives $\kappa_i=\Delta'(z_i)/(2H_i(z_i))$, so $\kappa_H=\nu e^{-\alpha_H}/(2R_H)>0$ with $R_H=1+a^2$. Between roots $g^{zz}=\Delta e^{-2B-2\alpha}<0$. 
+\sub{Time orientation and the inward barrier}
+Let $H_o=e^\alpha\sqrt D e^{-\e\Delta f}$. Equation (2) gives a smooth, nowhere zero null field by setting
+\[
+ \dot z=-1,\quad \dot\theta=0,\quad
+ \dot V=\frac{H_o-H_i}{\Delta}=\frac{A_z e^{-2U}}{H_o+H_i},\qquad
+ \dot\psi=W\dot V+H_i Z .
+\]
+Choose it future pointing. It has $\dot t=H_o/\Delta>0$ outside. The gradient of $z$ on the outer root is future null since its pairing with this field is $-1$. Every future timelike curve there crosses inward. Between the two roots $z$ strictly decreases along future causal curves. A future null tangent to the outer horizon can only follow its generator. Equivalently, a causal escape to the open exterior would, by a subsequent short timelike segment and the push-up property, give a timelike escape, contradicting the inward crossing condition.
+
+\sub{Escape and the conformal boundary}
+Reverse both signs in the coordinate changes to obtain $(u,\phi_-)$. The outgoing form reverses the two radial cross terms in (2). All scaled coefficients of $s^2g$ are analytic at $s=0$ since $t_c=1+\tfrac23\log(1-19s/20)$, $H_iZ=O(s^3)$ and $A_z=O(s^2)$. The limit is $2\,\dd u\,\dd s+O(1)\dd s^2+\dd S^2$, with round sphere and null boundary. From every exterior point take $\theta$ fixed, $\dd\phi=W\dd t$, $\dd t/\dd r=e^\alpha\sqrt D e^{-\e\Delta f}/\Delta$. This future null curve has $\dd u/\dd r=e^\alpha(\sqrt D e^{-\e\Delta f}-R)/\Delta=O(r^{-2})$ and $\dd\phi_-/\dd r=W\dd u/\dd r+H_i Z=O(r^{-2})$. It reaches $\mathcal I^+$ at finite outgoing coordinates. Thus $\partial J^-(\mathcal I^+)=\{z=0\}$ relative to $\mathcal M$. In $\tilde g=s^2g$, $\widetilde\nabla s=\partial_u$ at $\mathcal I^+$ and $\tilde g^{ss}=O(s^2)$. Hence $\widetilde\nabla_{\widetilde\nabla s}\widetilde\nabla s=\tfrac12\widetilde\nabla(\tilde g^{ss})=0$ there. The affine parameter $u$ covers $\mathbb R$.
+\par\endgroup
+
+\newpage
+\head{05 \quad CURVATURE}{Nine regular quantities from the metric}
+For $\Delta>0$, $q>0$ use the frame
+\begin{align*}
+ e_0&=\frac{e^{-U}}{\sqrt\Delta}(\partial_t+W\partial_\phi),
+ & e_1&=\sqrt\Delta\, e^{-B-\alpha}\partial_z,\\
+ e_2&=e^{-B}\partial_\theta, &e_3&=e^{-P}\partial_\phi .
+\end{align*}
+Boost $e_0,e_3$ to $\bar e_0=\Gamma(e_0+v_b e_3)$ and $\bar e_3=\Gamma(e_3+v_b e_0)$ with $v_b=a\sqrt{\Delta q}/R$, $\Gamma=R/\sqrt D$. The other two vectors are unchanged. Use $d=\Delta/r^2$ and take components of $\mathcal S=r^2 e^{2B}G/\e$. The only nonzero blocks have the form
+\[
+ \mathcal S_{(0,3)}=
+ \begin{pmatrix}C&\sqrt{dq}\,J\\ \sqrt{dq}\,J&A\end{pmatrix},\qquad
+ \mathcal S_{(1,2)}=
+ \begin{pmatrix}dL-C&\sqrt{dq}\,K\\ \sqrt{dq}\,K&E\end{pmatrix}.
+\]
+Define $S=E+A+dL$. The nine outputs are $C,C-E,C+E,C-A,C+A,S,J,K,L$. For $d<0$ one may set $\sqrt d=i\sqrt{|d|}$ algebraically and multiply the resulting $\bar e_0,\bar e_1$ by $i,-i$ respectively to get real vectors. Their causal roles exchange. The screen vector $\bar e_3$ stays real. This continuation is a pointwise identity of frame contractions.
+
+\sub{How to reproduce the reduction}
+Use coordinates $(t,z,\mu,\phi)$ in (1). Compute the inverse and the first two metric derivatives. With $\Gamma^a{}_{bc}=\tfrac12g^{ad}(g_{db,c}+g_{dc,b}-g_{bc,d})$ take
+\[
+ R_{ab}=\partial_c\Gamma^c{}_{ab}-\partial_b\Gamma^c{}_{ac}
+       +\Gamma^c{}_{cd}\Gamma^d{}_{ab}-\Gamma^c{}_{bd}\Gamma^d{}_{ac},
+ \qquad G_{ab}=R_{ab}-\tfrac12g_{ab}g^{cd}R_{cd}.
+\]
+The two scripts \fn{01_einstein_symbolic.py} and \fn{general_bridge.py} contract this tensor and compare it with the expressions in \fn{model/regform.py}. They treat field values and derivatives through order two as free data subject to radiality of $\alpha,\omega$. They clear denominators before checking polynomial identities. In particular the apparent division by $d$ in $L$ cancels. The first calculation returns nine zero residuals with 37 formal variables and detects 17 seeded algebra changes.
+
+For the background, suppress the six field perturbations while keeping $a,\tau,\nu$ fixed. Direct substitution gives
+\[
+ C_s=\frac{18\gamma}{(2+s)^2(1+a^2s^2\mu^2)},\quad
+ E_s=A_s=C_s\,\frac{2-a^2s^3\mu^2}{2+s},\quad J_s=K_s=L_s=0 .
+\]
+This exact part is added after the divided difference of Section 7.
+
+\newpage
+\begingroup\setlength{\parskip}{3.8pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\head{06 \quad ENERGY CONDITIONS}{A strict test that extends to both horizons}
+\textbf{Lemma.} Set $D_*=|d|$, $P_+=C+A$, $Q_+=C+E$, $j^2=qJ^2$, $k^2=qK^2$. Require $P_+>0$, $C-A>0$, $L>0$, $P_+^2>4D_*j^2$. Form
+\[
+ b_*=\frac{2j^2}{P_++\sqrt{P_+^2-4D_*j^2}},\qquad e_*=D_*b_* .
+\]
+Require each of $L-b_*,Q_+-e_*,C-E-e_*,2C-D_*L-e_*$ to be positive and
+\begin{align*}
+ (L-b_*)(Q_+-e_*)&>k^2,\qquad
+ (2C-D_*L-e_*)(C-E-e_*)>D_*k^2,\\
+ S&>2e_* . \tag{3}
+\end{align*}
+These tests suffice for the claimed strict type I inequalities when $d>0$. For $d<0$ use the same tests after exchanging $A,E$ and $J,K$, keeping $S$ unchanged.
+
+\textbf{Proof.} For $d>0$ the timelike block diagonalizes by a boost. The smaller root of $e(P_+-e)=dj^2$ is $e_*$. Thus $\rho=C-e_*$, $p_3=A-e_*$ and $\rho\pm p_3>0$. For the spatial block $M_2$ the diagonal of $\rho I+M_2$ is $(d(L-b_*),Q_+-e_*)$. That of $\rho I-M_2$ is $(2C-dL-e_*,C-E-e_*)$. The first two inequalities in (3) bound the determinants after dividing the first by $d$. The last gives $\rho+\sum_i p_i>0$. These are the type I criteria [3]. Conversely, strict type I gives a timelike eigenvector in the first block with $\rho+p_3>0$. Undoing the boost gives $P_+>0$, a positive discriminant and $C-A=\rho-p_3>0$. Positive definiteness of $\rho I\pm M_2$ and the strong sum recover the remaining tests, including $L>b_*\ge0$.
+
+For $d<0$ the actual timelike entry before diagonalization is $\widetilde C=C+D_*L$. The other radial entry is $-C=D_*L-\widetilde C$. Using $C$ in place of $\widetilde C$ decreases the relevant diagonal bounds and increases the allowed loss $e_*$. The true strong sum before the loss is $E+A+D_*L\ge S$. Hence the exchanged tests suffice. Axis limits follow by a smooth local frame and the strict scaled inequalities at $q=0$.
+
+\sub{The null limit}
+Approach either root from $d>0$. The pair $\ell=\sqrt d(\bar e_0+e_1)$, $n=(\bar e_0-e_1)/(2\sqrt d)$ is regular in (2), with $\ell\cdot n=-1$. Indeed $\ell\to 2R e^{-B}k_i/r$ and the leading $1/\sqrt\Delta$ terms in the difference cancel since $e^{-U}=Re^{-B}$ and $W=W_c$ at a root. The screen vectors have finite limits away from the polar coordinate singularity. Then $\mathcal S_{\ell n}=C$, $\mathcal S_{nn}=L/4$, $(\mathcal S_{n2},\mathcal S_{n3})=\sqrt q(-K,J)/2$, with $\mathcal S_{\ell\ell}=\mathcal S_{\ell i}=0$ for screen indices. Set $n'=n+\sum_i u_i\bar e_i+|u|^2\ell/2$ and $\bar e_i'=\bar e_i+u_i\ell$ for $i=2,3$. Choosing $u_i=-\mathcal S_{ni}/(C+\mathcal S_{ii})$ gives
+\[
+ \mathcal S_{n'i'}=0,\qquad \mathcal S_{n'n'}=\tfrac14(L-j^2/P_+-k^2/Q_+)>0
+\]
+by the first determinant test in (3) at $d=0$. This is type II, including at the axis by the vanishing screen flux there. The four non-strict conditions extend by closedness in a regular frame. \hfill$\square$
+\par\endgroup
+
+\newpage
+\begingroup\setlength{\parskip}{3.8pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\head{07 \quad COMPUTER-ASSISTED PROOF}{From the extremal limit to finite parameters}
+\textbf{Computational lemma.} The tests of Section 6 hold on the closed rectangle
+\[
+ 0\le s\le1.0002,\quad 0\le\mu\le1,\quad
+ 0\le\e\le0.00016,\quad 0\le\nu\le0.0000064 .
+\]
+Use the ordinary ordering throughout and also the exchanged one on every box extending past $s=1$. Reflection covers $\mu<0$. Since $(1-0.00019996)^{-1}<1.0002$, this covers the stated open interior. Values at $s=0$ or $\e=0$ refer to scaled limits.
+
+\sub{Removing the zero before enclosing it}
+Write each field as $s^k V(s,\mu)$ using $z+\sigma=r(1-19s/20)$. For $b,w,f,h$ the powers are $2,2,4,5$. The coefficients after applying $r\partial_r,r^2\partial_r^2$ and removing $s^k$ are $-kV-sV_s$ and $k(k+1)V+2(k+1)sV_s+s^2V_{ss}$. For $\omega$ take $k=3$ and $V=\omega_0+(1-s)\psi_o$. The regularized field jets in the reduction have the common perturbation factor $\eta=\e s^2$. For an expression $x$ at perturbed and background values write $[x]=(x_1-x_0)/\eta$. Implement
+\[
+ [xy]=x_0[y]+[x]y_1,\quad [x/y]=([x]-(x_0/y_0)[y])/y_1,\quad
+ [e^x]=\exr(x_1)[x]\quad(x_0=0).
+\]
+After adding the background in Section 5, these analytic formulas give the continuous scaled values even at $\eta=0$. No division by a vanishing interval is needed.
+
+\sub{Small-amplitude existence and the finite range}
+First fix $\e=\nu=0$. Program II closes all strict inequalities on the compact $(s,\mu)$ rectangle in 573,863 leaves. The normalized quantities describe the first variation of the stress about vacuum extremal Kerr. For joint continuity, the factors $1-19s/20$, $2+s$, $1+a^2s^2$, $1+a^2s^2\mu^2$ and $s^4D$ stay uniformly positive on the rectangle. Indeed $s^4D\ge1$ by Section 3 and continuity. The spin root and $g_m$ are bounded away from zero. The removable quotients above give joint continuity even at $(s,\e)=(0,0)$.
+
+At zero parameters $d=(1-s)^2$. At $s=1$ both orderings reduce to $C>\max(|A|,|E|)$, $A+E>0$ and $L>j^2/P_++k^2/Q_+$. By compactness, the ordinary strict tests persist uniformly and both orderings persist in a uniform neighbourhood of $s=1$. Every $d<0$ lies in $-2\nu<z<0$, hence in that neighbourhood for small $\nu$. Together with Section 9 this gives existence without a finite sweep.
+
+Next let both parameters vary independently. Program II closes 6,318,393 leaves with exact normalized dyadic volume one, of which 29,917 require both orderings. Program I closes 9,613,420 leaves across 1,024 tiles, with 103,636 leaves tested in both orderings. Both intersect direct enclosures with the center value plus interval gradients times deviations in $s,\mu$, splitting parameters when needed. Taking $|d|$ and upper bounds on squared fluxes in (3) weakens the test safely. Section 12 gives replay details and assumptions. This proves the energy-condition part of Theorem 1 conditional on the computer calculations.
+\par\endgroup
+
+\newpage
+\head{08 \quad CIRCULAR NULL ORBITS}{Localizing the fastest orbit}
+On the equator put $p=b+w$, $N=e^U\sqrt\Delta$ and $\mathcal R=e^P$. A circular causal tangent has angular velocity between
+\[
+ \Omega_\pm=W\pm N/\mathcal R=W\pm\sqrt\Delta\, F,\qquad
+ F=\frac{r^2}{D}\exp[\e(\Delta f-w)] .
+\]
+Here $W_s=2arm/D>0.49/r^3$ since $D\le4r^4$, $a,m>0.999$ in the exterior. The equatorial correction obeys $|\omega+\Delta h|<15/r^3$ by Section 11 and $\Delta\le2z(z+\sigma)$. Thus $W>0$ and $|\Omega_-|<\Omega_+$ at each exterior radius. Other circular orbits may exist.
+
+Without the field perturbations $\Omega_{+,s}=(a+\sqrt\Delta)/(R+a\sqrt\Delta)$. For $z\ge\nu$,
+\[
+ \Omega_{+,s}-a/R_H
+ =\frac{\sqrt\Delta-a(2z+z^2)}{R_H(R+a\sqrt\Delta)}
+ \le-0.145z/r .
+\]
+Indeed $\sqrt\Delta\le\sqrt2 z$, the numerator is at most $-0.58zr$ and the denominator at most $4r^2$. Also $|\omega-\omega_0|\le(3\omega_0+2)z/r$, $|\Delta h|\le12z/r$ and $|\Delta f-w|\le35/r^2$. Using $D\ge r^4$ and $|e^u-1|\le|u|e^{|u|}$, the error in the difference is below $66\e z/r$. Since $\Omega_+$ rises as $\sqrt z$ at the outer horizon, every maximum lies in $0<z<\nu$.
+
+\sub{Uniqueness and radial instability}
+Let $x=z/\nu$, $g_0=1-2\tau/(3+2\nu x)$ and $H=x+x^2g_0$. Dots denote $x$ derivatives. Then $\Omega_+=W+\nu F\sqrt H$ and
+\begin{align*}
+ Q_h&=2H\ddot H-\dot H^2
+   =-1+(6x^2+4x^3g_0)\dot g_0+2Hx^2\ddot g_0-x^4\dot g_0^2,\\
+ (4H^{3/2}/\nu)\ddot\Omega_+
+   &=4H^{3/2}\nu W_{zz}+4H^2\nu^2F_{zz}
+     +4H\dot H\nu F_z+FQ_h .
+\end{align*}
+On $0<x<1$, $H<2$, $0<\dot H<4$. The bounds in Section 11 put the last expression below $-0.22$. The unique maximum is a geodesic since the norm of $\partial_t+\Omega_*\partial_\phi$ has zero gradient there by stationarity of $\Omega_+$, the null equation and reflection symmetry. At fixed energy $\mathcal E=\Omega_* L_z$, the radial potential $-L_z^2(\Omega_*-\Omega_+)(\Omega_*-\Omega_-)/N^2$ has negative second derivative. This proves equatorial radial instability. Define $T_{\min}=2\pi/\Omega_*$, $L_{\rm ph}=2\pi\mathcal R_*$.
+
+\newpage
+\begingroup\setlength{\parskip}{3.8pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\head{09 \quad SEPARATION}{Why a slower horizon can still give a short period}
+At the outer horizon the maximum axial radius is equatorial. Indeed the derivative of $\log\mathcal R_H$ in $\mu^2$ is $-1/(2q)-a^2/(2\Sigma_H)+\e\partial_{\mu^2}(b+qw)$, negative by evenness and Section 11. With $\Omega_H=a/R_H+\e\omega_0$,
+\[
+ v_H=(a+R_H\e\omega_0)e^{\e p(0)},\qquad c_0=p(0)-\gamma+2\omega_0 .
+\]
+For $x$ near $x_0$ and fixed $\lambda$ the smooth extension of $(\Omega_+-\Omega_H)/\nu$ at zero amplitude is
+\[
+ F_0(x)=-x/2+\sqrt{x+x^2}/4,\qquad
+ x_0=1/\sqrt3-1/2,\qquad F_0(x_0)=(2-\sqrt3)/8 .
+\]
+This follows from $W_z\to-1/2$, $F\to1/4$. The stationary point at $x_0$ is simple, so $x_*=x_0+O(\e)$ by the implicit function theorem and uniqueness. Since $\partial_z\log\mathcal R=0$ at the extremal equator at $z=0$, $\log(\mathcal R_*/\mathcal R_H)=O(\e^2)$. Thus $\log(L_{\rm ph}/T_{\min})=\log v_H+2\nu F_0(x_0)+O(\e^2)$, giving Section 2.
+
+\sub{Explicit bounds without a remainder estimate}
+Let $V_0=2\gamma+1/23$, $e_m=0.00016$. Using $2\le R_H/a<2.000001$, $\log(1-t)\ge-t-t^2/[2(1-t)]$ for $0\le t<1$ and $\log(1+y)\ge \log(1+2\e\omega_0)\ge2\e\omega_0-2\e^2\omega_0^2$ for $y=(R_H/a)\e\omega_0$ gives
+\[
+ c_0-\lambda/2-\underbrace{\left[\frac{V_0^2e_m}{4(1-V_0e_m)}+2e_m\omega_0^2\right]}_{<0.000183}
+ \le \frac{\log v_H}{\e}\le c_0-\lambda/2+10^{-6}\omega_0 .
+\]
+At the trial radius $z=\nu/13$, Section 11 gives
+\[
+ \frac{\Omega_*-\Omega_H}{\nu}\ge\frac{-0.51+0.249\sqrt{13.999}}{13}>0.0324 .
+\]
+Since $\Omega_H<0.501$, $\log(\Omega_*/\Omega_H)>0.064\nu$ by $\log(1+y)\ge y/(1+y)$. On the equator $D/r^2=R+2a^2m/r$ increases, since $m(1)<1$, $m'<1$ imply $m<r$ and $m'>0$. Consequently $\log(\mathcal R_*/\mathcal R_H)\ge-11\e\nu$. Combining,
+\[
+ \log(L_{\rm ph}/T_{\min})/\e>c_0-0.436\lambda-0.000183-11\nu .
+\]
+Substitution proves all the stated bounds. At $\lambda=1/23$, Section 11 gives $v_*<v_H<1$, hence $g(\xi,\xi)<0$. For $\lambda\le1/1000$ and $\e\le10^{-4}$, $\log v_*>0.0193\e-2\nu$ and $N_*<2\nu$, so $v_*>1+N_*$ and $g(\xi,\xi)>0$. \hfill$\square$
+\par\endgroup
+
+\newpage
+\begingroup\setlength{\parskip}{3.8pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\head{10 \quad PHYSICAL INTERPRETATION}{Charges, infall and the size of the effects}
+As $r\to\infty$, $g_{tt}=-1+2M/r+O(r^{-2})$, $g_{rr}=1+2M/r+O(r^{-2})$, and $g_{\theta\theta}=r^2+O(1)$, $g_{\phi\phi}=qr^2+O(q)$. The leading shift $W=2J_\infty/r^3+O(r^{-4})$ gives the asymptotic angular momentum with
+\[
+ J_\infty=aM+\tfrac12\e(\omega_0+0.77771+0.70048473).
+\]
+The spatial mass integral gives $M$. Bounded scaled stress as $s\to0$ permits an $O(\e r^{-4})$ orthonormal tail. No vacuum exterior is required.
+
+With the sign giving positive Kerr angular momentum, the axial Komar integral on a sphere in the exterior is $-\tfrac18\int_0^\pi e^{3P-U-\alpha} W_z\,\dd\theta$. This follows by contracting the axial Killing two-form with $e_0,e_1$ and using area element $e^{B+P}\dd\theta\,\dd\phi$. At the horizon write $\Sigma_H=1+a^2\mu^2$, and take all fields below at $z=0$. Then
+\begin{align*}
+ W_z&=-2a/R_H^2-a\nu\Sigma_H/R_H^3+\e(-3\omega_0+\psi_o+\nu h),\\
+ \frac{\mathcal A_H}{8\pi}&=\int_0^1\frac{R_H}2 e^{\e(2b+qw)}\dd\mu,\qquad
+ J_H=-\int_0^1\frac{R_H^4q}{4\Sigma_H^2}e^{\e(2b+3qw)-\alpha_H} W_z\,\dd\mu .
+\end{align*}
+At $\e=0$ along a fixed $\lambda$ both expressions equal one, since $2q/(1+\mu^2)^2=(2\mu/(1+\mu^2))'$. Enclosing $\e$ derivatives on 1,024 latitude bins in \fn{bounds.py} gives $W_z<0$, $\mathcal A_H/(8\pi)-J_H>2\e$ and $M^2-J_\infty>0.70\e$ by integration from zero.
+
+\sub{Three examples}
+{\small\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$(10^5\e,\,1/\lambda)$ & $\kappa_H M$ & $10^6(v_H-1)$ & $10^6(v_*-1)$ & $10^6(1-T_{\min}/L_{\rm ph})$ & $T(u,u)$\\
+\midrule
+$(10,1000)$ & $2.5001\times10^{-8}$ & $1.950015$ & $1.942271$ & $1.956704$ & $0.03164$\\
+$(16,30)$   & $1.3335\times10^{-6}$ & $0.522003$ & $0.108699$ & $0.878720$ & $0.05063$\\
+$(14,23)$   & $1.5219\times10^{-6}$ & $-0.250450$ & $-0.722046$ & $0.156753$ & $0.04430$\\
+\bottomrule
+\end{tabular}\par}
+The script \fn{checks/examples.py} brackets the sign change of $\dot\Omega_+$ by bisection, then evaluates the observables on the enclosing interval. For the last row, $x_*=0.07736581\ldots$, $N_*=8.78799\times10^{-7}$ and $g(\xi,\xi)\simeq-2.50938\times10^{-13}$.
+
+At the first ring $v_*>1$. Direct contraction of (2) gives the type I rest density $0.0001009351<\rho<0.0001009353$. Indeed, in the unboosted Killing block it is $\tfrac12[T_{00}-T_{33}+\sqrt{(T_{00}+T_{33})^2-4T_{03}^2}]$. Thus outside the proved metric classes of [2], positivity alone cannot justify dropping $v_*\le1$ from their criterion (18).
+
+The last column uses a unit equatorial infaller at the horizon with $\mathcal E=1,L_z=0$. It reaches the horizon from rest at infinity because $1-N^2>0$. Indeed $\Delta r^2/D\le 1-0.999s$ and $e^{2\e(b+\Delta f)}\le e^{0.00576s^2}$. Contracting in Section 6 with $h_B=e^{-2\e b}$ gives
+\[
+ T(u,u)=\frac{\e h_B}{8\pi}\{C+h_B[a^2(C+A)-2aR_HJ+R_H^2 L]\}.
+\]
+Here $J$ is the signed flux of Section 5, with $J\simeq-284.513$ in row one. At fixed $-k_H\cdot u=1$, the null rotation of Section 6 gives the minimum by replacing the bracket with $R_H^2[L-J^2/(C+A)]$ since $K=0$ on the equator. This gives $0.001464$ in the first case for a different observer. Densities scale as $r_H^{-2}$ when units are restored.
+\par\endgroup
+
+\newpage
+\head{11 \quad EXACT DATA}{The coefficient table and scalar enclosures}
+\begingroup\setlength{\parskip}{3pt}\small
+Let $T_0=1$, $T_1=t$ and $T_{k+1}=2tT_k-T_{k-1}$ be the Chebyshev recurrence. Define $g_m=\sqrt{\mu^2+0.01}$ and $\mathbf a=(1,T_2(\mu),T_4(\mu),g_m,g_m^3)$. For the rows $k=0,\ldots,6$, take
+\[
+ \psi_X(t,\mu)=10^{-5}\sum_{k=0}^6 T_k(t)\,\mathbf c_{X,k}\cdot\mathbf a.
+\]
+For $a,o$ use only the first angular function. Integers and terminating decimals specifying the model are exact. 
+
+\begingroup\small\centering\setlength{\tabcolsep}{3.6pt}\renewcommand\arraystretch{1.08}
+\begin{tabular}{@{}r@{\quad}rrrrr@{\qquad}rrrrr@{}}
+\toprule
+$k$ & \multicolumn{5}{c}{$\psi_B$} & \multicolumn{5}{c}{$\psi_w$}\\
+\midrule
+0 & $3304$ & $11854$ & $557$ & $35392$ & $-20307$ & $180971$ & $86209$ & $5297$ & $-138837$ & $-103479$\\
+1 & $43053$ & $36517$ & $-2612$ & $-58331$ & $11522$ & $-194292$ & $-170447$ & $-7885$ & $222776$ & $186205$\\
+2 & $-51649$ & $-46842$ & $-487$ & $36143$ & $49500$ & $120439$ & $125751$ & $4970$ & $-121405$ & $-142389$\\
+3 & $16337$ & $23088$ & $1307$ & $-15800$ & $-27207$ & $-68948$ & $-61205$ & $-3848$ & $53900$ & $84977$\\
+4 & $-3837$ & $623$ & $949$ & $5087$ & $-7911$ & $12324$ & $11752$ & $127$ & $-17676$ & $-8217$\\
+5 & $6638$ & $8861$ & $942$ & $-3289$ & $-13590$ & $-11158$ & $-12593$ & $-976$ & $6799$ & $21578$\\
+6 & $1121$ & $1972$ & $66$ & $-468$ & $-3206$ & $13652$ & $12532$ & $1640$ & $-3841$ & $-23210$\\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{tabular}{@{}r@{\quad}rrrrr@{\qquad}rrrrr@{}}
+\toprule
+$k$ & \multicolumn{5}{c}{$\psi_f$} & \multicolumn{5}{c}{$\psi_W$}\\
+\midrule
+0 & $-16228$ & $15016$ & $712$ & $27729$ & $-19008$ & $55166$ & $11466$ & $348$ & $-36420$ & $-13579$\\
+1 & $11384$ & $-52401$ & $-952$ & $-36560$ & $34678$ & $28166$ & $6181$ & $211$ & $32648$ & $-17360$\\
+2 & $36087$ & $25119$ & $1047$ & $10172$ & $-29108$ & $38116$ & $6727$ & $-1021$ & $-24081$ & $-2958$\\
+3 & $2009$ & $-33051$ & $-1164$ & $10701$ & $28434$ & $29579$ & $21462$ & $113$ & $-6447$ & $-27239$\\
+4 & $37065$ & $21422$ & $760$ & $-17513$ & $-22679$ & $-66441$ & $-9266$ & $-1642$ & $2868$ & $14721$\\
+5 & $-9428$ & $-13745$ & $-674$ & $13659$ & $14618$ & $28152$ & $8518$ & $-173$ & $-8549$ & $-9835$\\
+6 & $8967$ & $7486$ & $226$ & $-7832$ & $-8766$ & $6480$ & $-2099$ & $-148$ & $1845$ & $1323$\\
+\bottomrule
+\end{tabular}\par\smallskip
+$\psi_a:\quad(-19536, -103232, 18222, 2484, 4375, 603, -2908)$\qquad (increasing $k$)\\
+$\psi_o:\quad(60231, 27022, -1781, -4228, 22178, -8210, -17441)$\qquad (increasing $k$)\par\endgroup
+
+\sub{Checks on the table}
+For $z\ge0$, $-1<t_c\le1$. Summing absolute coefficients with angular majorants $(1,1,1,1.01,1.02)$ gives $|\psi_X|<(6,23,6,6,2,2)$ in order $B,w,f,W,a,o$. For first and second $\mu$ derivatives use $(0,4,16,1,3.1)$ and $(0,4,80,10,6.1)$. The product rule gives $|\partial_\mu^2(b+qw)|<396$ at the horizon. The equatorial values are $\psi_o(1)=0.77771$ and $p(0)\simeq0.8936093289611206$ (rounded).
+
+\sub{Short radial interval}
+The script \fn{checks/bounds.py} uses 196-bit Arb balls. It sets $z$ to the interval $[0,6.4\times10^{-6}]$ plus a formal indeterminate and takes the first three series coefficients in (1) at $\mu=0$. This encloses the value, first derivative and half the second derivative everywhere on that interval with $\e,\nu$ varying independently as in Section 7. It gives
+\begin{align*}
+ &0.49<W<0.501,\quad W_z>-0.51,\quad F>0.249,\quad |F_z|<10,\quad |p_z|<11,\\
+ &|F_{zz}|,|W_{zz}|<100,\qquad -2<\partial_z\log(W\mathcal R)<0,\qquad e^U<1 .
+\end{align*}
+On $0\le x\le1$ one has $g_0>0.999$, $Q_h<-0.99$. Also $0.02010932<c_0<0.02010934$. 
+
+\par\endgroup
+\newpage
+\begingroup\setlength{\parskip}{3.0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\head{12 \quad REPRODUCIBILITY}{What to verify and where the construction fails}
+\sub{Two interval calculations}
+Program I generates the reduction header from \fn{regform.py}, computes divided differences, and uses adjacent binary64 bounds with round-to-nearest. It uses a fourth-root reduction for $\log$ followed by $8\operatorname{atanh}$ through degree 41 at argument magnitude below $0.37$. The tail is below $10^{-18}$. Its degree-12 $\exp$ and $\exr$ evaluations use $|x|\le1/8$, adding $10^{-20}$ for values and $10^{-18}$ for the $\exr$ derivative.
+
+Program II uses a separate hand-expanded response, Taylor bounds through order five for the profiles, and upward rounding on pairs $(-l,h)$. Its logarithm uses powers of two and the odd series through degree 27 at magnitude below $0.1716$. For $\exr$ and its derivative it uses terms through $x^9/10!$ before differentiation on $|x|\le1/16$. It bounds the boost loss from above starting at $2D_*j^2/P_+$ and iterating $e\mapsto D_*j^2/(P_+-e)$ eight times. Each iterate lies above the smaller root. The code uses the upper bounds in (3).
+
+Both require IEEE binary64, gradual underflow, correct square roots, the indicated rounding modes, assertions and no unsafe algebraic optimization. They share the metric, table and mathematical test. Appendix B checks both algebraic expressions before interval evaluation. The compilers, translations and arithmetic are in the trusted base. The supplementary ingoing-coordinate checks at 400 ordinary points, 12 horizon points and eight axis points are diagnostic. Run \fn{python3 -B -P replay.py --full} at the root of the replication package.
+
+\sub{A direct negative test outside the theorem}
+Set $\e=0.00016659$, $\nu=\e/1000$, $(s,\mu)=(0.990516,0.978921)$. In the unboosted frame of Section 5 take $b_n=-0.03472713$, $c_n=-0.00156333$, $u_n=\sqrt{(1-c_n^2)/(1+b_n^2)}$. The null vector $k=e_0+u_n(e_1+b_n e_2)+c_n e_3$ gives
+\[
+ -2.726\times10^{-10}<R_{ab}k^ak^b/\e<-2.725\times10^{-10}
+\]
+by direct coordinate curvature in \fn{checks/negative.py}. A closer example at $\nu=0.0000064$ has $\e=0.0001653606$, $(s,\mu)=(0.99051954,0.97891468)$ and $(b_n,c_n)=(-0.034737,-0.00160457)$. Both charts give $-3.135\times10^{-12}<R_{ab}k^ak^b/\e<-3.134\times10^{-12}$. This failure lies $3.350375\%$ above the ceiling. The sharp threshold is unknown.
+
+\sub{Revision history}
+{\small This preprint revises \emph{How fast can a horizon rotate under the dominant energy condition?} [4], published anonymously. The new title reflects the separation result. The revised construction gives an explicit parameter range and a unique crossing of $v_H=1$ at each allowed amplitude.\par}
+\sub{Contributions and computational evidence}
+{\small Dylan Taylor directed the project and coordinated review. OpenAI models contributed to the construction, derivations, code, tests and writing. Claude supplied the coefficients, an initial reduction and the basis of Program II. Claude, Gemini and Grok examined earlier drafts. Their assessments share dependencies and do not constitute human peer review.\par}
+{\small The \href{https://github.com/DTaylor2027/horizon-rotation/blob/v3/DATA.md}{replication record} identifies the Harvard Dataverse dataset for this version, including the exact table, sources and run logs. The manuscript and its \LaTeX{} source are at \href{https://github.com/DTaylor2027/horizon-rotation/tree/v3}{\texttt{DTaylor2027/horizon-rotation}, tag \texttt{v3}}.\par}
+
+{\footnotesize
+[1] C.\,A.\,R. Herdeiro and E. Radu, \emph{How fast can a black hole rotate?} \href{https://doi.org/10.1142/S0218271815440228}{(2015)}, \ax{1505.04189}.\\
+{}[2] Y. Peng and G. Liu, \emph{Photon-sphere circumference bounds black-hole orbital periods}, \ax{2612.07848v2} (2026).\\
+{}[3] H. Maeda and C. Mart\'inez, \emph{Energy conditions in arbitrary dimensions}, \href{https://doi.org/10.1093/ptep/ptaa009}{PTEP 043E02 (2020)}, \ax{1810.02487}.\\
+{}[4] Anonymous, \emph{How fast can a horizon rotate under the dominant energy condition?} \href{https://airr.science/papers/ARR-2026-469KDX4JZ79DGAMC/versions/v2/}{AIRR, v2 (2026)}.\par}
+\par\endgroup
+
+
+\newpage
+\head{A \quad FINITE AMPLITUDES}{A unique crossing and two short-period bounds}
+\textbf{Corollary.} Put $\lambda_{\rm top}=\min(1/23,\,0.0000064/\e)$. For every admissible $\e>0$ there is a unique $\lambda_c\in(0.0398,\lambda_{\rm top})$ with $v_H=1$. The function $\lambda_c(\e)$ decreases strictly from the limit $2c_0$. At equality $\log(L_{\rm ph}/T_{\min})>0.00247\e$. For $\lambda_c<\lambda\le\lambda_{\rm top}$ we have $v_*<v_H<1$ and $T_{\min}<L_{\rm ph}$.
+
+\sub{Why the first variation can give the wrong sign at finite amplitude}
+Let $B_\lambda=2\gamma+\lambda$ and $u(\e)=\sqrt{1-B_\lambda\e}+\omega_0\e(2-B_\lambda\e)$. The scalar expression $h=\log v_H=\log u+\e p(0)$ extends to $0\le\e\le e_m$ for every $0\le\lambda\le1/23$, even if a pair lies beyond the gap cap. There $u>0$ and
+\[
+ u''=-B_\lambda^2/(4a^3)-2B_\lambda\omega_0<0,\qquad
+ \partial_\lambda h=-\e(1+2a\e\omega_0)/(2au).
+\]
+Thus $h$ is strictly concave in $\e$ and $h(0)=0$. Its secant slope $h/\e$ decreases strictly with each variable for $\e>0$. On $\lambda=1/25$ the initial slope is positive, yet $v_H-1$ is negative at $e_m$. The table shows the unique positive crossing $\e_\times$ and nearby signs.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$10^5\e$ at $\nu=\e/25$ & $10^9(v_H-1)$ & $10^6(1-T_{\min}/L_{\rm ph})$ & $10^6 N_*$\\
+\midrule
+$5$ & $+2.634483$ & $0.136545$ & $0.288701$\\
+$9.65074580345\ldots$ & $0$ & $0.258352$ & $0.557283$\\
+$10$ & $-0.395706$ & $0.267297$ & $0.577455$\\
+$16$ & $-11.510870$ & $0.416551$ & $0.924027$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small The equality row uses the exact root. In the first column it lies between $9.650745803453952115106$ and $9.650745803453952115107$ by opposite endpoint signs in \fn{horizon_portable.py}. Other entries are rounded.\par}
+
+At $\lambda=0.0398$, admissible throughout, the lower bound of Section 9 gives $h/\e>0.000026$. Until $\e=23(0.0000064)$ the upper endpoint $1/23$ gives $h<0$. Above this break $\lambda_{\rm top}\ge1/25$ and $\e>\e_\times$, so again $h<0$ at the upper endpoint. Strict decrease proves the assertions about $\lambda_c$. The limit follows from the slope formula, uniform on this compact $\lambda$ interval by smoothness. At equality Section 9 gives
+\[
+ \log(L_{\rm ph}/T_{\min})>(0.064-11\e)\nu>0.0398(0.064-11e_m)\e>0.00247\e .
+\]
+The sign of $\partial_z\log(W\mathcal R)$ gives $v_*<v_H$. For $t=\e\omega_0$ and $y=e^{-\e p(0)}$ the exact solution is $a_c=2(y-t)/(1+\sqrt{1+4t(y-t)})$, $\lambda_c=(1-a_c^2)/\e-2\gamma$.
+
+\sub{Comparison with the mass scale}
+Throughout Theorem 1, $T_{\min}/(4\pi M)<(1+0.6615\e)^{-1}$. Indeed, $a>0.9998$ gives $(1-a)^2/(1+a^2)<0.57\e^2$ by $1-a=B_\lambda\e/(1+a)$. Hence
+\[
+ 2M\Omega_*>2M\Omega_H>M(1-0.57\e^2+2\e\omega_0)>1+0.6615\e
+\]
+using $1+(\gamma-1/23)\e/2\le M<1.0001$. This comparison concerns the same family. Earlier examples violating the mass bound are discussed in [2]. \hfill$\square$
+
+\newpage
+\head{B \quad VERIFICATION}{What the computer calculations certify}
+\sub{From the metric to the two implementations}
+Section 5 connects the metric to \fn{model/regform.py}. Program I generates its header from that code. For Program II the additional test \fn{algebra/equivalence.py} instantiates the actual \fn{second/response.h} template with a scalar that records arithmetic operations. Let $X$ denote the 29 weighted perturbation inputs of the Python expression (four jets with six entries each and five radial inputs). For $\eta=\e s^2\ne0$ the test checks
+\[
+ \eta\,\mathrm{response}_i(X/\eta)=\mathrm{reduced\_general}_i(X),\qquad i=1,\ldots,9 .
+\]
+Use $s,\mu,a,\nu,\e$ as symbols, $\tau=(1-a^2-\nu)/2$ and $\gamma=\tau/\e$. The spin root is positive. Two more symbols encode $e^{-\alpha}$ and $e^{\e(qw-\Delta f)}$. Each exponential argument is checked before applying $x\exr(x)=e^x-1$. Clearing denominators over the resulting 36-variable rational function field gives nine zero numerators. Section 7 extends the scaled result to $\eta=0$ with $X=\eta\widehat X$.
+
+The recorder also recovers $d$ and checks the two spatial derivatives of all ten outputs by the chain rule. It assumes correct input derivatives and the elementary derivative of $\exr$. Four deliberate changes to temporary copies were detected. Input enclosures, floating-point operations and subdivision still require separate checks.
+
+\sub{How tight is the first determinant test?}
+For the applicable ordering set
+\[
+ m_1=1-\frac{k^2}{(L-b_*)(Q_+-e_*)}.
+\]
+The denominator is positive by Section 6. In \fn{native/margin.py} the stricter test in Program II demands a positive lower endpoint for
+\[
+ 997(L-b_*)(Q_+-e_*)-1000 k^2 .
+\]
+The original interval upper bounds on $b_*,e_*,k^2$ still apply. Positivity yields $m_1>0.003$. The strengthened limit and full runs cover their respective boxes with dyadic measure one, using 577,415 and 60,312,796 leaves respectively. The full run starts with the corner tile $(63,31)$ subdivided $64\times64\times4$ in $(s,\mu,\e)$ and tests both orderings on 37,847 leaves.
+
+At the admissible point $(s,\mu,\e,\nu)=(0.99051,0.97886,0.00016,0.0000064)$, direct ingoing curvature in \fn{point.py} gives $0.0034311409<m_1<0.0034311410$. These two calculations place the infimum between $0.300\%$ and $0.343115\%$ for this normalization. The estimate refers to one determinant. It gives no tolerance for arbitrary metric perturbations.
+
+\sub{A portable check}
+The script \fn{horizon_portable.py} uses integer intervals in units of $10^{-80}$, integer square roots and explicit series tails. It checks the short radial bounds, charge estimates, orbit brackets, infalling densities and both negative examples. For the last two tests it differentiates (2) directly in three directions and reconstructs the mixed derivative by polarization. The global stress claims still rely on the interval programs described in Sections 7 and 12.
+
+\end{document}
+

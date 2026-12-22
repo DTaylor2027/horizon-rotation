@@ -1,0 +1,2 @@
+e124e9753132a5b249ef8fa51b3fa947e2189374aa4f00c1f81f5a04fb8ed454  Horizon-rotation-Taylor-v3.pdf
+bb99e05a5dd0ccd9e23fb4d9678da796982476afc328bb5ca74524cbbe4f4134  Horizon-rotation-Taylor-v3.tex
