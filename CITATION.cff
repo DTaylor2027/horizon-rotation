@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 license: CC-BY-4.0
-message: "Please cite the versioned preprint below. Use the Dataverse citation separately for the data and code."
+message: "Please cite the versioned preprint below. Cite the Version 3 Dataverse materials separately if used."
 title: "Horizon rotation and photon-ring periods under four pointwise energy conditions"
 authors:
   - family-names: "Taylor"
     given-names: "Dylan"
     orcid: "https://orcid.org/0009-0002-2407-2482"
-version: "3"
-url: "https://github.com/DTaylor2027/horizon-rotation/releases/tag/v3"
+version: "4"
+date-released: 2026-12-31
+url: "https://github.com/DTaylor2027/horizon-rotation/releases/tag/v4"
 preferred-citation:
   type: unpublished
   authors:
@@ -16,6 +17,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-2407-2482"
   title: "Horizon rotation and photon-ring periods under four pointwise energy conditions"
   year: 2026
-  version: "3"
-  url: "https://github.com/DTaylor2027/horizon-rotation/releases/tag/v3"
-  notes: "Preprint, version 3."
+  version: "4"
+  url: "https://github.com/DTaylor2027/horizon-rotation/releases/tag/v4"
+  notes: "Integrated preprint, version 4."
