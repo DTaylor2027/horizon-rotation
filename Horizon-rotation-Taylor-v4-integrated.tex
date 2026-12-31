@@ -1,0 +1,1997 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.88in,top=.93in,bottom=.89in,headheight=15pt,headsep=18pt,footskip=27pt]{geometry}
+\PassOptionsToPackage{hypertexnames=false}{hyperref}
+\usepackage{amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor,hyperref}
+\usepackage{longtable,array,calc,etoolbox}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\DeclareMathOperator{\tr}{tr}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen}
+\setlength{\emergencystretch}{3em}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+
+\definecolor{ink}{HTML}{152C42}\definecolor{accent}{HTML}{006960}
+\definecolor{grayblue}{HTML}{486079}\definecolor{cloud}{HTML}{ECF5F3}
+\hypersetup{pdftitle={Horizon rotation and photon-ring periods under four pointwise energy conditions},pdfauthor={Dylan Taylor},pdfsubject={Mathematical relativity. Preprint, version 4},pdfkeywords={general relativity, energy conditions, black holes, photon rings, interval arithmetic, exact rational certificates, Lean 4},pdfdisplaydoctitle=true,colorlinks=true,urlcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}HORIZON ROTATION\quad\textcolor{accent}{/}\quad EFFECTIVE EINSTEIN SOURCE}
+\fancyhead[R]{\sffamily\small\color{grayblue}31 December 2026}
+\fancyfoot[L]{\sffamily\small\color{grayblue}Dylan Taylor\quad\textcolor{accent}{/}\quad Preprint}
+\fancyfoot[R]{\sffamily\small\color{grayblue}Version 4 \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\color{accent}\small #1}\par\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{ink}#1}\par\nopagebreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\colorbox{cloud}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\e}{\varepsilon}\newcommand{\dd}{\mathrm d}\newcommand{\HH}{\mathcal H}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,$\,$#1}}
+\newcommand{\exr}{\operatorname{exprel}}
+\renewcommand\arraystretch{1.15}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\raggedbottom
+\newcommand{\parthead}[2]{\clearpage
+  \pdfbookmark[0]{#1: #2}{part-#1}
+  \fancyhead[L]{\sffamily\small\bfseries\color{ink}HORIZON ROTATION\quad\textcolor{accent}{/}\quad PART #1}
+  {\sffamily\color{accent}\bfseries\small PART #1\par}
+  {\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{5pt}}
+
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Abstract and synthesis}{opening}
+\head{MATHEMATICAL RELATIVITY \quad / \quad VERSION 4}{Horizon rotation and photon-ring periods\\under four pointwise energy conditions}
+{\sffamily\large\bfseries Dylan Taylor}\hfill{\sffamily\small\href{https://orcid.org/0009-0002-2407-2482}{ORCID 0009-0002-2407-2482}}\par
+\vspace{-3pt}{\sffamily\color{grayblue}\small Independent researcher}
+
+\sub{Abstract}
+We study whether the null, weak, dominant and strong energy conditions alone bound horizon linear velocity by unity or imply the period bound $T_{\min}\ge L_{\rm ph}$ for the fastest equatorial photon ring (units $G=c=1$). We give two distinct stationary, axisymmetric, asymptotically flat families with effective stress $T_{ab}=G_{ab}/(8\pi)$ and smooth nondegenerate future horizons. The first, published in Version 3, has an explicit finite-parameter range, certified conditional on interval calculations, and separates the two inequalities: $T_{\min}<L_{\rm ph}$ even at and below $v_H=1$. The second refines the analytic construction of Version 2: exact rational angular certificates, including the background stress, give simultaneous violations with a leading horizon-velocity excess coefficient $0.055652$ instead of $0.01768$. Positive dual certificates exclude degrees at most five in its fixed-profile, small-deformation ansatz under necessary dominant-energy inequalities; degree six is attained. The sufficient radial scales remain extremely small. A sharp uniform bound on mixed fluxes gives a local tensor-cone criterion, with a companion Lean 4 formalization of the finite angular and local causal inequalities. Neither the global spacetime theorem nor the finite-parameter interval computations are formalized in Lean. Neither family supplies a dynamical matter model, a complete interior, or a spacetime stability result.
+
+\sub{Two questions and a distinction}
+Herdeiro and Radu [1] conjecture a bound on $v_H$, the product of horizon angular velocity and the largest axial radius on a horizon section. They assume physically acceptable matter. We test the sufficiency of the pointwise energy conditions alone. Peng and Liu [2, Eqs.~(16)--(19)] relate the minimum period to the proper circumference at the fastest ring. Immediately after (19) they credit Newton and Peng [their Ref.~21, in preparation] with counterexamples under a local ring-density hypothesis and leave the standard energy-condition case open. At the ring let $N_*$ be the lapse and $v_*$ the angular velocity of frame dragging times the local axial radius. Then
+\[
+ \frac{L_{\rm ph}}{T_{\min}}=v_*+N_*,
+ \qquad g(\xi,\xi)=(1-v_*)^2-N_*^2,\qquad
+ \xi=\partial_t+g_{\phi\phi}^{-1/2}\partial_\phi .
+\]
+\callout{The two bounds test different properties of the geometry. In Part I, one example has $v_*>1$ and $g(\xi,\xi)>0$. Another has $v_*<v_H<1$ and $g(\xi,\xi)<0$. In both, $v_*+N_*>1$. Part II gives a separate analytic demonstration of simultaneous violations.}
+
+The time coordinate is normalized at infinity. Neither ratio measures the speed of a material point in a local inertial frame. The results concern equatorial circular motion and effective stresses on specified manifolds.
+
+\clearpage
+\head{SYNTHESIS \quad / \quad READING GUIDE}{Two families, one pair of geometric questions}
+Both constructions use circular metrics with an explicit rotating background, controlled lapse and shift perturbations, and a regular ingoing chart. Energy conditions are tested on the effective Einstein source, not imposed only on a background stress. The first family answers the separation question at finite amplitudes. The second addresses exact certificates, restricted polynomial minimality and analytical transfer.
+
+\begingroup\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{.245\linewidth}p{.35\linewidth}p{.35\linewidth}@{}}
+\toprule
+ & \textbf{Part I: finite-amplitude family} & \textbf{Part II: exact-angular family} \\
+\midrule
+Metric and domain & Version 3 family, including a second Killing horizon down to the open stated cutoff & Refined Version 2 family, exterior and regular outer-horizon extension \\
+Parameter hierarchy & $0<\epsilon\le 1.6\times10^{-4}$; $0<\nu\le\min(\epsilon/23,6.4\times10^{-6})$ & $0<\delta\le 10^{-10000}$; $\sigma=\delta^{1+5/\delta}$, $\epsilon=\sigma^{12}$, $\nu=\epsilon^2$ \\
+Horizon and ring & Both violations; also unique crossing $v_H=1$ and a subunit horizon regime with $T_{\min}<L_{\rm ph}$ & B7 witness: $v_H-1=0.055652\epsilon+O(\epsilon^2)$, $T_{\min}<L_{\rm ph}$ \\
+Admissibility & Strict off-horizon type I tests and type II on both horizons; conditional on interval coverage & Uniform analytic estimates and exact angular inequalities; strictly admissible in the open deformation layer, non-strict background and horizon limits \\
+What is sharp & Unique equality parameter and explicit parameter range; sharp amplitude ceiling unknown & Minimal degree six in the specified fixed-profile limit; sharp uniform local flux threshold \\
+Verification & Inherited Version 3 interval programs and algebraic bridge; dataset cited separately & Exact rational and symbolic checks; Lean formalizes specified finite angular and local cone results, not the geometry \\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\sub{How the arguments fit together}
+Part I retains the published Version 3 theorem, numerical range, exact input table, energy-condition argument, orbit localization, charge checks, negative controls and two appendices. Part II retains the complete curvature and nonlinear proof for the improved earlier family, with its exact dual certificates and cone bound. The coefficient improvement in Part II is relative to the \emph{Version 2 profile at the same hierarchy}, not to the physically much larger amplitudes of Part I.
+
+The two metric definitions are not identified. For example, $\sigma$ is fixed at $1/20$ in Part I and is scale-dependent in Part II, $\gamma$ and the roles of $\nu$ differ, and the symbols used for the regularized stress outputs are local to each part. Even the symbol $S$ in Part I's determinant test is not the radial-null sum $S$ in Part II's cone lemma. Section and equation references within each part are local; references in square brackets refer to the common bibliography.
+
+\sub{Evidence and limits}
+Parts I and II have separate verification obligations and separate replication records. The new certificates neither re-run nor replace Part I's full interval sweeps. The integrated manuscript gives the same geometric counterexamples under the stated hypotheses, not an assertion about physically realizable equations of state, stability or dynamical formation. No new independent human referee report is claimed.
+
+\parthead{I}{Finite-amplitude sign separation}
+\noindent{\small\itshape The published Version 3 family and proofs. Section numbers I.02--I.12 and appendices I.A--I.B retain the published local numbering; unqualified internal references are to Part I.}\par\medskip
+\head{I.02 \quad STATEMENT}{The family and its two first variations}
+\textbf{Theorem I.1 (computer-assisted, conditional on Part I, Section 7).} Use the metric and exact coefficients in Sections 3 and 11, signature $(-+++)$, and outer horizon radius coordinate $r_H=1$. Let
+\[
+ 0<\e\le 1.6\times10^{-4},\quad
+ 0<\nu\le\min(\e/23,\,6.4\times10^{-6}),\qquad
+ \mathcal M=\mathbb R_V\times(-0.00019996,\infty)_z\times S^2.
+\]
+The regular ingoing chart defines a smooth stationary, axisymmetric, circular, equatorially symmetric metric on $\mathcal M$. It has a regular future null infinity for the exterior end. The surface $z=0$ is its future event horizon and a nondegenerate Killing horizon. A second simple Killing horizon lies inside the stated domain.
+
+On $\mathcal M$ the effective source $T_{ab}=G_{ab}/(8\pi)$ satisfies the null, weak, dominant and strong energy conditions. It is of Hawking--Ellis type I off the horizons with $\rho>|p_i|$ and $\rho+\sum_i p_i>0$, and of type II on them. The exterior equatorial circular null orbit minimizing $2\pi/|\Omega|$ in asymptotic time is unique up to isometries, lies at $0<z_*<\nu$ and is radially unstable within the equator. With $\lambda=\nu/\e$ the estimates are
+\begin{align*}
+ \log(L_{\rm ph}/T_{\min}) &>0.0008\,\e &&\text{throughout},\\
+ \min\{\log v_H,\log(L_{\rm ph}/T_{\min})\}&>0.0030\,\e &&(\lambda\le1/30),\\
+ \log v_H &<-0.0016\,\e &&(\lambda=1/23,\ \e\le0.0001472).
+\end{align*}
+For $\lambda\le1/1000,\ \e\le10^{-4}$ the second lower bound improves to $0.0193\,\e$. At each allowed amplitude there is exactly one $\lambda_c$ with $v_H=1$ and $\log(L_{\rm ph}/T_{\min})>0.00247\e$ there (Appendix A).
+
+\sub{Why the separation occurs}
+Write $c_0=0.02010932896\ldots$ as defined in Section 9. For any fixed $\lambda>0$, the extremal limit gives
+\[
+ \log v_H=(c_0-\lambda/2)\e+O(\e^2),\quad
+ \log(L_{\rm ph}/T_{\min})=(c_0-\sqrt3\,\lambda/4)\e+O(\e^2).
+\]
+The different slopes come from the radial displacement of the ring. Thus $2c_0<\lambda<4c_0/\sqrt3$ separates the signs for small positive $\e$. Section 7 proves small-amplitude existence on each such ray. The explicit range above uses the full interval runs.
+\par\smallskip\begingroup\setlength{\unitlength}{1pt}\sffamily\footnotesize
+\begin{picture}(464,114)
+\put(147.37,18){\color{cloud}\rule{124.44pt}{86pt}}
+\color{grayblue}\linethickness{.3pt}
+\put(43,61){\line(1,0){300}}\put(43,18){\line(0,1){86}}
+\put(3,98){\makebox(32,6)[r]{$+5$}}\put(3,58){\makebox(32,6)[r]{$0$}}\put(3,18){\makebox(32,6)[r]{$-5$}}
+\put(40,101.5){\line(1,0){6}}\put(40,20.5){\line(1,0){6}}
+\put(43,18){\line(1,0){300}}
+\put(43.00,15){\line(0,1){3}}\put(43.00,4){\makebox(0,7){$0.035$}}
+\put(143.00,15){\line(0,1){3}}\put(143.00,4){\makebox(0,7){$0.040$}}
+\put(243.00,15){\line(0,1){3}}\put(243.00,4){\makebox(0,7){$0.045$}}
+\put(343.00,15){\line(0,1){3}}\put(343.00,4){\makebox(0,7){$0.050$}}
+\put(358,3){$\lambda=\nu/\e$}
+\linethickness{1.3pt}
+\color{accent}\qbezier(43,101.13)(193,74.82)(343,48.52)\put(351,48.52){\makebox(108,0)[l]{Ring ratio $L_{\rm ph}/T_{\min}$}}\put(271.81,61){\circle*{4}}
+\color{ink}\qbezier(43,82.14)(193,51.76)(343,21.39)\put(351,21.39){\makebox(108,0)[l]{Horizon speed}}\put(147.37,61){\circle*{4}}
+\color{ink}\put(351,96){First variation}\put(351,84){in units of $10^{-3}$}
+\end{picture}\par\endgroup
+{\small\textbf{Figure 1.} Logarithmic slopes at $\e=0$. In the shaded interval the horizon linear velocity decreases while $L_{\rm ph}/T_{\min}$ increases. The finite bounds use a separate estimate.\par}
+
+\newpage
+\head{I.03 \quad CONSTRUCTION}{A circular metric with a constant leading shift coefficient}
+Let $r=1+z$, $s=1/r$, $\mu=\cos\theta$, $q=1-\mu^2$, with $\phi$ of period $2\pi$. Fix
+\[
+ \sigma=1/20,\quad \gamma=1.03792,\quad \omega_0=0.08221,\quad
+ \tau=\gamma\e,\quad a=\sqrt{1-2\tau-\nu},\quad M=1+(\tau-\nu)/2.
+\]
+Use the background functions
+\begin{align*}
+ R&=r^2+a^2,\quad \Sigma=r^2+a^2\mu^2,\quad m=M-\frac{9\tau}{4r+2},\\
+ \Delta&=z^2\left(1-\frac{2\tau}{2r+1}\right)+\nu z=R-2rm,\qquad
+ D=R^2-a^2q\Delta=R\Sigma+2a^2qrm,\\
+ W_s&=a(R-\Delta)/D,\qquad
+ t_c=1+\tfrac23\log((z+\sigma)/r).
+\end{align*}
+Here $t_c$ is a polynomial argument, distinct from the time $t$. Evaluate the polynomials $\psi_X$ of Section 11 at $(t_c,\mu)$ unless other arguments are shown. Define
+\begin{align*}
+ b&=\psi_B/r^2,\qquad w=\psi_w/r^2,\qquad
+ f=\frac{\psi_f}{r^2(z+\sigma)^2},\qquad \alpha=\e\psi_a/r^2,\\
+ \omega&=\omega_0/r^3+z\psi_o/r^4,\\
+ h&=\frac{\psi_W}{r^4(z+\sigma)}
+      -s^5(1-s)^{12}\big[\psi_W(1,\mu)-0.70048473\big].
+\end{align*}
+The potentials and the metric away from the axes and roots of $\Delta$ are
+\begin{align*}
+ B&=\tfrac12\log\Sigma+\e b,\qquad U=B-\tfrac12\log D+\e\Delta f,\\
+ P&=\tfrac12\log(qD/\Sigma)+\e(b+qw),\qquad W=W_s+\e(\omega+\Delta h),\\
+ g&=-e^{2U}\Delta\,\dd t^2
+ +e^{2B}\left(e^{2\alpha}\frac{\dd z^2}{\Delta}+\dd\theta^2\right)
+ +e^{2P}(\dd\phi-W\dd t)^2. \tag{1}
+\end{align*}
+
+\sub{What the correction does}
+The constant in $h$ equals $\psi_W(1,0)$ exactly. The subtraction vanishes on the equator at every radius, and to order twelve at the outer horizon for every latitude. It replaces the latitude-dependent $r^{-3}$ coefficient in $W$ by a constant. The stress test uses the corrected metric throughout, including off the equator. The radial functions remain nonzero out to infinity, so the asymptotics require a direct argument.
+
+\newpage
+\begingroup\setlength{\parskip}{3.8pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\head{I.04 \quad GEOMETRY}{The horizons and the exterior end}
+Put $H_i=e^\alpha R$, $W_c=W_s(z,0)+\e\omega$ and $D_e=D(z,0)$, evaluating at $\mu=0$. Define
+\[
+ Z=\frac{W-W_c}{\Delta}
+   =-\frac{a^3(R-\Delta)\mu^2}{D D_e}+\e h,\quad
+ \dd V=\dd t+H_i\,\dd z/\Delta,\quad
+ \dd\psi=\dd\phi+H_iW_c\,\dd z/\Delta .
+\]
+Write $\exr X=(e^X-1)/X$, with value one at zero. After cancellation (1) becomes
+\begin{align*}
+ g={}&-e^{2U}\Delta\,\dd V^2+2e^{2U}H_i\,\dd V\dd z+A_z\,\dd z^2
+ +e^{2B}\dd\theta^2+e^{2P}(\dd\psi-W\dd V+H_i Z\dd z)^2,\\
+ A_z={}&-e^{2B+2\alpha}\left[2\e f\,\exr(2\e\Delta f)
+                 +\frac{a^2q}{D}e^{2\e\Delta f}\right]. \tag{2}
+\end{align*}
+Here $m>0$, $D\ge R\Sigma>0$, $z+\sigma>0$. In $(V,z,\theta,\psi)$ the determinant is $-e^{2(U+2B+P+\alpha)}$. Near an axis use $x+iy=\sqrt q\,e^{i\psi}$. The coefficient $e^{2P}/q$ equals $e^{2B}$ at $q=0$, so $[e^{2B}/(1-q)-e^{2P}/q]/q$ is smooth. The cross terms contain $q\,\dd\psi=x\,\dd y-y\,\dd x$. This removes the polar degeneracy even at either root. The signature follows by continuity.
+
+The factor $\Delta/z=\nu+z(1-2\tau/(3+2z))$ is strictly increasing (derivative $>0.999$) and changes sign in $(-2\nu,0)$. On a root $z_i$, $k_i=\partial_V+W_c(z_i)\partial_\psi$ has dual $e^{2U}H_i\,\dd z$. Differentiating its norm gives $\kappa_i=\Delta'(z_i)/(2H_i(z_i))$, so $\kappa_H=\nu e^{-\alpha_H}/(2R_H)>0$ with $R_H=1+a^2$. Between roots $g^{zz}=\Delta e^{-2B-2\alpha}<0$. 
+\sub{Time orientation and the inward barrier}
+Let $H_o=e^\alpha\sqrt D e^{-\e\Delta f}$. Equation (2) gives a smooth, nowhere zero null field by setting
+\[
+ \dot z=-1,\quad \dot\theta=0,\quad
+ \dot V=\frac{H_o-H_i}{\Delta}=\frac{A_z e^{-2U}}{H_o+H_i},\qquad
+ \dot\psi=W\dot V+H_i Z .
+\]
+Choose it future pointing. It has $\dot t=H_o/\Delta>0$ outside. The gradient of $z$ on the outer root is future null since its pairing with this field is $-1$. Every future timelike curve there crosses inward. Between the two roots $z$ strictly decreases along future causal curves. A future null tangent to the outer horizon can only follow its generator. Equivalently, a causal escape to the open exterior would, by a subsequent short timelike segment and the push-up property, give a timelike escape, contradicting the inward crossing condition.
+
+\sub{Escape and the conformal boundary}
+Reverse both signs in the coordinate changes to obtain $(u,\phi_-)$. The outgoing form reverses the two radial cross terms in (2). All scaled coefficients of $s^2g$ are analytic at $s=0$ since $t_c=1+\tfrac23\log(1-19s/20)$, $H_iZ=O(s^3)$ and $A_z=O(s^2)$. The limit is $2\,\dd u\,\dd s+O(1)\dd s^2+\dd S^2$, with round sphere and null boundary. From every exterior point take $\theta$ fixed, $\dd\phi=W\dd t$, $\dd t/\dd r=e^\alpha\sqrt D e^{-\e\Delta f}/\Delta$. This future null curve has $\dd u/\dd r=e^\alpha(\sqrt D e^{-\e\Delta f}-R)/\Delta=O(r^{-2})$ and $\dd\phi_-/\dd r=W\dd u/\dd r+H_i Z=O(r^{-2})$. It reaches $\mathcal I^+$ at finite outgoing coordinates. Thus $\partial J^-(\mathcal I^+)=\{z=0\}$ relative to $\mathcal M$. In $\tilde g=s^2g$, $\widetilde\nabla s=\partial_u$ at $\mathcal I^+$ and $\tilde g^{ss}=O(s^2)$. Hence $\widetilde\nabla_{\widetilde\nabla s}\widetilde\nabla s=\tfrac12\widetilde\nabla(\tilde g^{ss})=0$ there. The affine parameter $u$ covers $\mathbb R$.
+\par\endgroup
+
+\newpage
+\head{I.05 \quad CURVATURE}{Nine regular quantities from the metric}
+For $\Delta>0$, $q>0$ use the frame
+\begin{align*}
+ e_0&=\frac{e^{-U}}{\sqrt\Delta}(\partial_t+W\partial_\phi),
+ & e_1&=\sqrt\Delta\, e^{-B-\alpha}\partial_z,\\
+ e_2&=e^{-B}\partial_\theta, &e_3&=e^{-P}\partial_\phi .
+\end{align*}
+Boost $e_0,e_3$ to $\bar e_0=\Gamma(e_0+v_b e_3)$ and $\bar e_3=\Gamma(e_3+v_b e_0)$ with $v_b=a\sqrt{\Delta q}/R$, $\Gamma=R/\sqrt D$. The other two vectors are unchanged. Use $d=\Delta/r^2$ and take components of $\mathcal S=r^2 e^{2B}G/\e$. The only nonzero blocks have the form
+\[
+ \mathcal S_{(0,3)}=
+ \begin{pmatrix}C&\sqrt{dq}\,J\\ \sqrt{dq}\,J&A\end{pmatrix},\qquad
+ \mathcal S_{(1,2)}=
+ \begin{pmatrix}dL-C&\sqrt{dq}\,K\\ \sqrt{dq}\,K&E\end{pmatrix}.
+\]
+Define $S=E+A+dL$. The nine outputs are $C,C-E,C+E,C-A,C+A,S,J,K,L$. For $d<0$ one may set $\sqrt d=i\sqrt{|d|}$ algebraically and multiply the resulting $\bar e_0,\bar e_1$ by $i,-i$ respectively to get real vectors. Their causal roles exchange. The screen vector $\bar e_3$ stays real. This continuation is a pointwise identity of frame contractions.
+
+\sub{How to reproduce the reduction}
+Use coordinates $(t,z,\mu,\phi)$ in (1). Compute the inverse and the first two metric derivatives. With $\Gamma^a{}_{bc}=\tfrac12g^{ad}(g_{db,c}+g_{dc,b}-g_{bc,d})$ take
+\[
+ R_{ab}=\partial_c\Gamma^c{}_{ab}-\partial_b\Gamma^c{}_{ac}
+       +\Gamma^c{}_{cd}\Gamma^d{}_{ab}-\Gamma^c{}_{bd}\Gamma^d{}_{ac},
+ \qquad G_{ab}=R_{ab}-\tfrac12g_{ab}g^{cd}R_{cd}.
+\]
+The two scripts \fn{01_einstein_symbolic.py} and \fn{general_bridge.py} contract this tensor and compare it with the expressions in \fn{model/regform.py}. They treat field values and derivatives through order two as free data subject to radiality of $\alpha,\omega$. They clear denominators before checking polynomial identities. In particular the apparent division by $d$ in $L$ cancels. The first calculation returns nine zero residuals with 37 formal variables and detects 17 seeded algebra changes.
+
+For the background, suppress the six field perturbations while keeping $a,\tau,\nu$ fixed. Direct substitution gives
+\[
+ C_s=\frac{18\gamma}{(2+s)^2(1+a^2s^2\mu^2)},\quad
+ E_s=A_s=C_s\,\frac{2-a^2s^3\mu^2}{2+s},\quad J_s=K_s=L_s=0 .
+\]
+This exact part is added after the divided difference of Section 7.
+
+\newpage
+\begingroup\setlength{\parskip}{3.8pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\head{I.06 \quad ENERGY CONDITIONS}{A strict test that extends to both horizons}
+\textbf{Lemma.} Set $D_*=|d|$, $P_+=C+A$, $Q_+=C+E$, $j^2=qJ^2$, $k^2=qK^2$. Require $P_+>0$, $C-A>0$, $L>0$, $P_+^2>4D_*j^2$. Form
+\[
+ b_*=\frac{2j^2}{P_++\sqrt{P_+^2-4D_*j^2}},\qquad e_*=D_*b_* .
+\]
+Require each of $L-b_*,Q_+-e_*,C-E-e_*,2C-D_*L-e_*$ to be positive and
+\begin{align*}
+ (L-b_*)(Q_+-e_*)&>k^2,\qquad
+ (2C-D_*L-e_*)(C-E-e_*)>D_*k^2,\\
+ S&>2e_* . \tag{3}
+\end{align*}
+These tests suffice for the claimed strict type I inequalities when $d>0$. For $d<0$ use the same tests after exchanging $A,E$ and $J,K$, keeping $S$ unchanged.
+
+\textbf{Proof.} For $d>0$ the timelike block diagonalizes by a boost. The smaller root of $e(P_+-e)=dj^2$ is $e_*$. Thus $\rho=C-e_*$, $p_3=A-e_*$ and $\rho\pm p_3>0$. For the spatial block $M_2$ the diagonal of $\rho I+M_2$ is $(d(L-b_*),Q_+-e_*)$. That of $\rho I-M_2$ is $(2C-dL-e_*,C-E-e_*)$. The first two inequalities in (3) bound the determinants after dividing the first by $d$. The last gives $\rho+\sum_i p_i>0$. These are the type I criteria [3]. Conversely, strict type I gives a timelike eigenvector in the first block with $\rho+p_3>0$. Undoing the boost gives $P_+>0$, a positive discriminant and $C-A=\rho-p_3>0$. Positive definiteness of $\rho I\pm M_2$ and the strong sum recover the remaining tests, including $L>b_*\ge0$.
+
+For $d<0$ the actual timelike entry before diagonalization is $\widetilde C=C+D_*L$. The other radial entry is $-C=D_*L-\widetilde C$. Using $C$ in place of $\widetilde C$ decreases the relevant diagonal bounds and increases the allowed loss $e_*$. The true strong sum before the loss is $E+A+D_*L\ge S$. Hence the exchanged tests suffice. Axis limits follow by a smooth local frame and the strict scaled inequalities at $q=0$.
+
+\sub{The null limit}
+Approach either root from $d>0$. The pair $\ell=\sqrt d(\bar e_0+e_1)$, $n=(\bar e_0-e_1)/(2\sqrt d)$ is regular in (2), with $\ell\cdot n=-1$. Indeed $\ell\to 2R e^{-B}k_i/r$ and the leading $1/\sqrt\Delta$ terms in the difference cancel since $e^{-U}=Re^{-B}$ and $W=W_c$ at a root. The screen vectors have finite limits away from the polar coordinate singularity. Then $\mathcal S_{\ell n}=C$, $\mathcal S_{nn}=L/4$, $(\mathcal S_{n2},\mathcal S_{n3})=\sqrt q(-K,J)/2$, with $\mathcal S_{\ell\ell}=\mathcal S_{\ell i}=0$ for screen indices. Set $n'=n+\sum_i u_i\bar e_i+|u|^2\ell/2$ and $\bar e_i'=\bar e_i+u_i\ell$ for $i=2,3$. Choosing $u_i=-\mathcal S_{ni}/(C+\mathcal S_{ii})$ gives
+\[
+ \mathcal S_{n'i'}=0,\qquad \mathcal S_{n'n'}=\tfrac14(L-j^2/P_+-k^2/Q_+)>0
+\]
+by the first determinant test in (3) at $d=0$. This is type II, including at the axis by the vanishing screen flux there. The four non-strict conditions extend by closedness in a regular frame. \hfill$\square$
+\par\endgroup
+
+\newpage
+\begingroup\setlength{\parskip}{3.8pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\head{I.07 \quad COMPUTER-ASSISTED PROOF}{From the extremal limit to finite parameters}
+\textbf{Computational lemma.} The tests of Section 6 hold on the closed rectangle
+\[
+ 0\le s\le1.0002,\quad 0\le\mu\le1,\quad
+ 0\le\e\le0.00016,\quad 0\le\nu\le0.0000064 .
+\]
+Use the ordinary ordering throughout and also the exchanged one on every box extending past $s=1$. Reflection covers $\mu<0$. Since $(1-0.00019996)^{-1}<1.0002$, this covers the stated open interior. Values at $s=0$ or $\e=0$ refer to scaled limits.
+
+\sub{Removing the zero before enclosing it}
+Write each field as $s^k V(s,\mu)$ using $z+\sigma=r(1-19s/20)$. For $b,w,f,h$ the powers are $2,2,4,5$. The coefficients after applying $r\partial_r,r^2\partial_r^2$ and removing $s^k$ are $-kV-sV_s$ and $k(k+1)V+2(k+1)sV_s+s^2V_{ss}$. For $\omega$ take $k=3$ and $V=\omega_0+(1-s)\psi_o$. The regularized field jets in the reduction have the common perturbation factor $\eta=\e s^2$. For an expression $x$ at perturbed and background values write $[x]=(x_1-x_0)/\eta$. Implement
+\[
+ [xy]=x_0[y]+[x]y_1,\quad [x/y]=([x]-(x_0/y_0)[y])/y_1,\quad
+ [e^x]=\exr(x_1)[x]\quad(x_0=0).
+\]
+After adding the background in Section 5, these analytic formulas give the continuous scaled values even at $\eta=0$. No division by a vanishing interval is needed.
+
+\sub{Small-amplitude existence and the finite range}
+First fix $\e=\nu=0$. Program II closes all strict inequalities on the compact $(s,\mu)$ rectangle in 573,863 leaves. The normalized quantities describe the first variation of the stress about vacuum extremal Kerr. For joint continuity, the factors $1-19s/20$, $2+s$, $1+a^2s^2$, $1+a^2s^2\mu^2$ and $s^4D$ stay uniformly positive on the rectangle. Indeed $s^4D\ge1$ by Section 3 and continuity. The spin root and $g_m$ are bounded away from zero. The removable quotients above give joint continuity even at $(s,\e)=(0,0)$.
+
+At zero parameters $d=(1-s)^2$. At $s=1$ both orderings reduce to $C>\max(|A|,|E|)$, $A+E>0$ and $L>j^2/P_++k^2/Q_+$. By compactness, the ordinary strict tests persist uniformly and both orderings persist in a uniform neighbourhood of $s=1$. Every $d<0$ lies in $-2\nu<z<0$, hence in that neighbourhood for small $\nu$. Together with Section 9 this gives existence without a finite sweep.
+
+Next let both parameters vary independently. Program II closes 6,318,393 leaves with exact normalized dyadic volume one, of which 29,917 require both orderings. Program I closes 9,613,420 leaves across 1,024 tiles, with 103,636 leaves tested in both orderings. Both intersect direct enclosures with the center value plus interval gradients times deviations in $s,\mu$, splitting parameters when needed. Taking $|d|$ and upper bounds on squared fluxes in (3) weakens the test safely. Section 12 gives replay details and assumptions. This proves the energy-condition part of Theorem I.1 conditional on the computer calculations.
+\par\endgroup
+
+\newpage
+\head{I.08 \quad CIRCULAR NULL ORBITS}{Localizing the fastest orbit}
+On the equator put $p=b+w$, $N=e^U\sqrt\Delta$ and $\mathcal R=e^P$. A circular causal tangent has angular velocity between
+\[
+ \Omega_\pm=W\pm N/\mathcal R=W\pm\sqrt\Delta\, F,\qquad
+ F=\frac{r^2}{D}\exp[\e(\Delta f-w)] .
+\]
+Here $W_s=2arm/D>0.49/r^3$ since $D\le4r^4$, $a,m>0.999$ in the exterior. The equatorial correction obeys $|\omega+\Delta h|<15/r^3$ by Section 11 and $\Delta\le2z(z+\sigma)$. Thus $W>0$ and $|\Omega_-|<\Omega_+$ at each exterior radius. Other circular orbits may exist.
+
+Without the field perturbations $\Omega_{+,s}=(a+\sqrt\Delta)/(R+a\sqrt\Delta)$. For $z\ge\nu$,
+\[
+ \Omega_{+,s}-a/R_H
+ =\frac{\sqrt\Delta-a(2z+z^2)}{R_H(R+a\sqrt\Delta)}
+ \le-0.145z/r .
+\]
+Indeed $\sqrt\Delta\le\sqrt2 z$, the numerator is at most $-0.58zr$ and the denominator at most $4r^2$. Also $|\omega-\omega_0|\le(3\omega_0+2)z/r$, $|\Delta h|\le12z/r$ and $|\Delta f-w|\le35/r^2$. Using $D\ge r^4$ and $|e^u-1|\le|u|e^{|u|}$, the error in the difference is below $66\e z/r$. Since $\Omega_+$ rises as $\sqrt z$ at the outer horizon, every maximum lies in $0<z<\nu$.
+
+\sub{Uniqueness and radial instability}
+Let $x=z/\nu$, $g_0=1-2\tau/(3+2\nu x)$ and $H=x+x^2g_0$. Dots denote $x$ derivatives. Then $\Omega_+=W+\nu F\sqrt H$ and
+\begin{align*}
+ Q_h&=2H\ddot H-\dot H^2
+   =-1+(6x^2+4x^3g_0)\dot g_0+2Hx^2\ddot g_0-x^4\dot g_0^2,\\
+ (4H^{3/2}/\nu)\ddot\Omega_+
+   &=4H^{3/2}\nu W_{zz}+4H^2\nu^2F_{zz}
+     +4H\dot H\nu F_z+FQ_h .
+\end{align*}
+On $0<x<1$, $H<2$, $0<\dot H<4$. The bounds in Section 11 put the last expression below $-0.22$. The unique maximum is a geodesic since the norm of $\partial_t+\Omega_*\partial_\phi$ has zero gradient there by stationarity of $\Omega_+$, the null equation and reflection symmetry. At fixed energy $\mathcal E=\Omega_* L_z$, the radial potential $-L_z^2(\Omega_*-\Omega_+)(\Omega_*-\Omega_-)/N^2$ has negative second derivative. This proves equatorial radial instability. Define $T_{\min}=2\pi/\Omega_*$, $L_{\rm ph}=2\pi\mathcal R_*$.
+
+\newpage
+\begingroup\setlength{\parskip}{3.8pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\head{I.09 \quad SEPARATION}{Why a slower horizon can still give a short period}
+At the outer horizon the maximum axial radius is equatorial. Indeed the derivative of $\log\mathcal R_H$ in $\mu^2$ is $-1/(2q)-a^2/(2\Sigma_H)+\e\partial_{\mu^2}(b+qw)$, negative by evenness and Section 11. With $\Omega_H=a/R_H+\e\omega_0$,
+\[
+ v_H=(a+R_H\e\omega_0)e^{\e p(0)},\qquad c_0=p(0)-\gamma+2\omega_0 .
+\]
+For $x$ near $x_0$ and fixed $\lambda$ the smooth extension of $(\Omega_+-\Omega_H)/\nu$ at zero amplitude is
+\[
+ F_0(x)=-x/2+\sqrt{x+x^2}/4,\qquad
+ x_0=1/\sqrt3-1/2,\qquad F_0(x_0)=(2-\sqrt3)/8 .
+\]
+This follows from $W_z\to-1/2$, $F\to1/4$. The stationary point at $x_0$ is simple, so $x_*=x_0+O(\e)$ by the implicit function theorem and uniqueness. Since $\partial_z\log\mathcal R=0$ at the extremal equator at $z=0$, $\log(\mathcal R_*/\mathcal R_H)=O(\e^2)$. Thus $\log(L_{\rm ph}/T_{\min})=\log v_H+2\nu F_0(x_0)+O(\e^2)$, giving Section 2.
+
+\sub{Explicit bounds without a remainder estimate}
+Let $V_0=2\gamma+1/23$, $e_m=0.00016$. Using $2\le R_H/a<2.000001$, $\log(1-t)\ge-t-t^2/[2(1-t)]$ for $0\le t<1$ and $\log(1+y)\ge \log(1+2\e\omega_0)\ge2\e\omega_0-2\e^2\omega_0^2$ for $y=(R_H/a)\e\omega_0$ gives
+\[
+ c_0-\lambda/2-\underbrace{\left[\frac{V_0^2e_m}{4(1-V_0e_m)}+2e_m\omega_0^2\right]}_{<0.000183}
+ \le \frac{\log v_H}{\e}\le c_0-\lambda/2+10^{-6}\omega_0 .
+\]
+At the trial radius $z=\nu/13$, Section 11 gives
+\[
+ \frac{\Omega_*-\Omega_H}{\nu}\ge\frac{-0.51+0.249\sqrt{13.999}}{13}>0.0324 .
+\]
+Since $\Omega_H<0.501$, $\log(\Omega_*/\Omega_H)>0.064\nu$ by $\log(1+y)\ge y/(1+y)$. On the equator $D/r^2=R+2a^2m/r$ increases, since $m(1)<1$, $m'<1$ imply $m<r$ and $m'>0$. Consequently $\log(\mathcal R_*/\mathcal R_H)\ge-11\e\nu$. Combining,
+\[
+ \log(L_{\rm ph}/T_{\min})/\e>c_0-0.436\lambda-0.000183-11\nu .
+\]
+Substitution proves all the stated bounds. At $\lambda=1/23$, Section 11 gives $v_*<v_H<1$, hence $g(\xi,\xi)<0$. For $\lambda\le1/1000$ and $\e\le10^{-4}$, $\log v_*>0.0193\e-2\nu$ and $N_*<2\nu$, so $v_*>1+N_*$ and $g(\xi,\xi)>0$. \hfill$\square$
+\par\endgroup
+
+\newpage
+\begingroup\setlength{\parskip}{3.8pt}\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\head{I.10 \quad PHYSICAL INTERPRETATION}{Charges, infall and the size of the effects}
+As $r\to\infty$, $g_{tt}=-1+2M/r+O(r^{-2})$, $g_{rr}=1+2M/r+O(r^{-2})$, and $g_{\theta\theta}=r^2+O(1)$, $g_{\phi\phi}=qr^2+O(q)$. The leading shift $W=2J_\infty/r^3+O(r^{-4})$ gives the asymptotic angular momentum with
+\[
+ J_\infty=aM+\tfrac12\e(\omega_0+0.77771+0.70048473).
+\]
+The spatial mass integral gives $M$. Bounded scaled stress as $s\to0$ permits an $O(\e r^{-4})$ orthonormal tail. No vacuum exterior is required.
+
+With the sign giving positive Kerr angular momentum, the axial Komar integral on a sphere in the exterior is $-\tfrac18\int_0^\pi e^{3P-U-\alpha} W_z\,\dd\theta$. This follows by contracting the axial Killing two-form with $e_0,e_1$ and using area element $e^{B+P}\dd\theta\,\dd\phi$. At the horizon write $\Sigma_H=1+a^2\mu^2$, and take all fields below at $z=0$. Then
+\begin{align*}
+ W_z&=-2a/R_H^2-a\nu\Sigma_H/R_H^3+\e(-3\omega_0+\psi_o+\nu h),\\
+ \frac{\mathcal A_H}{8\pi}&=\int_0^1\frac{R_H}2 e^{\e(2b+qw)}\dd\mu,\qquad
+ J_H=-\int_0^1\frac{R_H^4q}{4\Sigma_H^2}e^{\e(2b+3qw)-\alpha_H} W_z\,\dd\mu .
+\end{align*}
+At $\e=0$ along a fixed $\lambda$ both expressions equal one, since $2q/(1+\mu^2)^2=(2\mu/(1+\mu^2))'$. Enclosing $\e$ derivatives on 1,024 latitude bins in \fn{bounds.py} gives $W_z<0$, $\mathcal A_H/(8\pi)-J_H>2\e$ and $M^2-J_\infty>0.70\e$ by integration from zero.
+
+\sub{Three examples}
+{\small\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$(10^5\e,\,1/\lambda)$ & $\kappa_H M$ & $10^6(v_H-1)$ & $10^6(v_*-1)$ & $10^6(1-T_{\min}/L_{\rm ph})$ & $T(u,u)$\\
+\midrule
+$(10,1000)$ & $2.5001\times10^{-8}$ & $1.950015$ & $1.942271$ & $1.956704$ & $0.03164$\\
+$(16,30)$   & $1.3335\times10^{-6}$ & $0.522003$ & $0.108699$ & $0.878720$ & $0.05063$\\
+$(14,23)$   & $1.5219\times10^{-6}$ & $-0.250450$ & $-0.722046$ & $0.156753$ & $0.04430$\\
+\bottomrule
+\end{tabular}\par}
+The script \fn{checks/examples.py} brackets the sign change of $\dot\Omega_+$ by bisection, then evaluates the observables on the enclosing interval. For the last row, $x_*=0.07736581\ldots$, $N_*=8.78799\times10^{-7}$ and $g(\xi,\xi)\simeq-2.50938\times10^{-13}$.
+
+At the first ring $v_*>1$. Direct contraction of (2) gives the type I rest density $0.0001009351<\rho<0.0001009353$. Indeed, in the unboosted Killing block it is $\tfrac12[T_{00}-T_{33}+\sqrt{(T_{00}+T_{33})^2-4T_{03}^2}]$. Thus outside the proved metric classes of [2], positivity alone cannot justify dropping $v_*\le1$ from their criterion (18).
+
+The last column uses a unit equatorial infaller at the horizon with $\mathcal E=1,L_z=0$. It reaches the horizon from rest at infinity because $1-N^2>0$. Indeed $\Delta r^2/D\le 1-0.999s$ and $e^{2\e(b+\Delta f)}\le e^{0.00576s^2}$. Contracting in Section 6 with $h_B=e^{-2\e b}$ gives
+\[
+ T(u,u)=\frac{\e h_B}{8\pi}\{C+h_B[a^2(C+A)-2aR_HJ+R_H^2 L]\}.
+\]
+Here $J$ is the signed flux of Section 5, with $J\simeq-284.513$ in row one. At fixed $-k_H\cdot u=1$, the null rotation of Section 6 gives the minimum by replacing the bracket with $R_H^2[L-J^2/(C+A)]$ since $K=0$ on the equator. This gives $0.001464$ in the first case for a different observer. Densities scale as $r_H^{-2}$ when units are restored.
+\par\endgroup
+
+\newpage
+\head{I.11 \quad EXACT DATA}{The coefficient table and scalar enclosures}
+\begingroup\setlength{\parskip}{3pt}\small
+Let $T_0=1$, $T_1=t$ and $T_{k+1}=2tT_k-T_{k-1}$ be the Chebyshev recurrence. Define $g_m=\sqrt{\mu^2+0.01}$ and $\mathbf a=(1,T_2(\mu),T_4(\mu),g_m,g_m^3)$. For the rows $k=0,\ldots,6$, take
+\[
+ \psi_X(t,\mu)=10^{-5}\sum_{k=0}^6 T_k(t)\,\mathbf c_{X,k}\cdot\mathbf a.
+\]
+For $a,o$ use only the first angular function. Integers and terminating decimals specifying the model are exact. 
+
+\begingroup\small\centering\setlength{\tabcolsep}{3.6pt}\renewcommand\arraystretch{1.08}
+\begin{tabular}{@{}r@{\quad}rrrrr@{\qquad}rrrrr@{}}
+\toprule
+$k$ & \multicolumn{5}{c}{$\psi_B$} & \multicolumn{5}{c}{$\psi_w$}\\
+\midrule
+0 & $3304$ & $11854$ & $557$ & $35392$ & $-20307$ & $180971$ & $86209$ & $5297$ & $-138837$ & $-103479$\\
+1 & $43053$ & $36517$ & $-2612$ & $-58331$ & $11522$ & $-194292$ & $-170447$ & $-7885$ & $222776$ & $186205$\\
+2 & $-51649$ & $-46842$ & $-487$ & $36143$ & $49500$ & $120439$ & $125751$ & $4970$ & $-121405$ & $-142389$\\
+3 & $16337$ & $23088$ & $1307$ & $-15800$ & $-27207$ & $-68948$ & $-61205$ & $-3848$ & $53900$ & $84977$\\
+4 & $-3837$ & $623$ & $949$ & $5087$ & $-7911$ & $12324$ & $11752$ & $127$ & $-17676$ & $-8217$\\
+5 & $6638$ & $8861$ & $942$ & $-3289$ & $-13590$ & $-11158$ & $-12593$ & $-976$ & $6799$ & $21578$\\
+6 & $1121$ & $1972$ & $66$ & $-468$ & $-3206$ & $13652$ & $12532$ & $1640$ & $-3841$ & $-23210$\\
+\bottomrule
+\end{tabular}\par\smallskip
+\begin{tabular}{@{}r@{\quad}rrrrr@{\qquad}rrrrr@{}}
+\toprule
+$k$ & \multicolumn{5}{c}{$\psi_f$} & \multicolumn{5}{c}{$\psi_W$}\\
+\midrule
+0 & $-16228$ & $15016$ & $712$ & $27729$ & $-19008$ & $55166$ & $11466$ & $348$ & $-36420$ & $-13579$\\
+1 & $11384$ & $-52401$ & $-952$ & $-36560$ & $34678$ & $28166$ & $6181$ & $211$ & $32648$ & $-17360$\\
+2 & $36087$ & $25119$ & $1047$ & $10172$ & $-29108$ & $38116$ & $6727$ & $-1021$ & $-24081$ & $-2958$\\
+3 & $2009$ & $-33051$ & $-1164$ & $10701$ & $28434$ & $29579$ & $21462$ & $113$ & $-6447$ & $-27239$\\
+4 & $37065$ & $21422$ & $760$ & $-17513$ & $-22679$ & $-66441$ & $-9266$ & $-1642$ & $2868$ & $14721$\\
+5 & $-9428$ & $-13745$ & $-674$ & $13659$ & $14618$ & $28152$ & $8518$ & $-173$ & $-8549$ & $-9835$\\
+6 & $8967$ & $7486$ & $226$ & $-7832$ & $-8766$ & $6480$ & $-2099$ & $-148$ & $1845$ & $1323$\\
+\bottomrule
+\end{tabular}\par\smallskip
+$\psi_a:\quad(-19536, -103232, 18222, 2484, 4375, 603, -2908)$\qquad (increasing $k$)\\
+$\psi_o:\quad(60231, 27022, -1781, -4228, 22178, -8210, -17441)$\qquad (increasing $k$)\par\endgroup
+
+\sub{Checks on the table}
+For $z\ge0$, $-1<t_c\le1$. Summing absolute coefficients with angular majorants $(1,1,1,1.01,1.02)$ gives $|\psi_X|<(6,23,6,6,2,2)$ in order $B,w,f,W,a,o$. For first and second $\mu$ derivatives use $(0,4,16,1,3.1)$ and $(0,4,80,10,6.1)$. The product rule gives $|\partial_\mu^2(b+qw)|<396$ at the horizon. The equatorial values are $\psi_o(1)=0.77771$ and $p(0)\simeq0.8936093289611206$ (rounded).
+
+\sub{Short radial interval}
+The script \fn{checks/bounds.py} uses 196-bit Arb balls. It sets $z$ to the interval $[0,6.4\times10^{-6}]$ plus a formal indeterminate and takes the first three series coefficients in (1) at $\mu=0$. This encloses the value, first derivative and half the second derivative everywhere on that interval with $\e,\nu$ varying independently as in Section 7. It gives
+\begin{align*}
+ &0.49<W<0.501,\quad W_z>-0.51,\quad F>0.249,\quad |F_z|<10,\quad |p_z|<11,\\
+ &|F_{zz}|,|W_{zz}|<100,\qquad -2<\partial_z\log(W\mathcal R)<0,\qquad e^U<1 .
+\end{align*}
+On $0\le x\le1$ one has $g_0>0.999$, $Q_h<-0.99$. Also $0.02010932<c_0<0.02010934$. 
+
+\par\endgroup
+\newpage
+\begingroup\setlength{\parskip}{3.0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\head{I.12 \quad REPRODUCIBILITY}{What to verify and where the construction fails}
+\sub{Two interval calculations}
+Program I generates the reduction header from \fn{regform.py}, computes divided differences, and uses adjacent binary64 bounds with round-to-nearest. It uses a fourth-root reduction for $\log$ followed by $8\operatorname{atanh}$ through degree 41 at argument magnitude below $0.37$. The tail is below $10^{-18}$. Its degree-12 $\exp$ and $\exr$ evaluations use $|x|\le1/8$, adding $10^{-20}$ for values and $10^{-18}$ for the $\exr$ derivative.
+
+Program II uses a separate hand-expanded response, Taylor bounds through order five for the profiles, and upward rounding on pairs $(-l,h)$. Its logarithm uses powers of two and the odd series through degree 27 at magnitude below $0.1716$. For $\exr$ and its derivative it uses terms through $x^9/10!$ before differentiation on $|x|\le1/16$. It bounds the boost loss from above starting at $2D_*j^2/P_+$ and iterating $e\mapsto D_*j^2/(P_+-e)$ eight times. Each iterate lies above the smaller root. The code uses the upper bounds in (3).
+
+Both require IEEE binary64, gradual underflow, correct square roots, the indicated rounding modes, assertions and no unsafe algebraic optimization. They share the metric, table and mathematical test. Appendix B checks both algebraic expressions before interval evaluation. The compilers, translations and arithmetic are in the trusted base. The supplementary ingoing-coordinate checks at 400 ordinary points, 12 horizon points and eight axis points are diagnostic. Run \fn{python3 -B -P replay.py --full} at the root of the replication package.
+
+\sub{A direct negative test outside the theorem}
+Set $\e=0.00016659$, $\nu=\e/1000$, $(s,\mu)=(0.990516,0.978921)$. In the unboosted frame of Section 5 take $b_n=-0.03472713$, $c_n=-0.00156333$, $u_n=\sqrt{(1-c_n^2)/(1+b_n^2)}$. The null vector $k=e_0+u_n(e_1+b_n e_2)+c_n e_3$ gives
+\[
+ -2.726\times10^{-10}<R_{ab}k^ak^b/\e<-2.725\times10^{-10}
+\]
+by direct coordinate curvature in \fn{checks/negative.py}. A closer example at $\nu=0.0000064$ has $\e=0.0001653606$, $(s,\mu)=(0.99051954,0.97891468)$ and $(b_n,c_n)=(-0.034737,-0.00160457)$. Both charts give $-3.135\times10^{-12}<R_{ab}k^ak^b/\e<-3.134\times10^{-12}$. This failure lies $3.350375\%$ above the ceiling. The sharp threshold is unknown.
+
+\sub{Version history and provenance}
+{\small The family of Part I was published in the named Version 3 [5] on 22 December 2026, revising the anonymous Version 2 [4]. It gives the explicit finite range and unique equality crossing. Version 4 retains this theorem and its proof, and adds the independently specified refinement of the earlier family in Part II. The archived Version 3 interval programs and data are cited below; their full sweeps have not been re-executed for the integration.\par}
+\sub{Contributions and computational evidence}
+{\small Dylan Taylor directed the project and coordinated review. OpenAI models contributed to the construction, derivations, code, tests and writing. Claude supplied the coefficients, an initial reduction and the basis of Program II. Claude, Gemini and Grok examined earlier drafts. Their assessments share dependencies and do not constitute human peer review.\par}
+{\small The \href{https://github.com/DTaylor2027/horizon-rotation/blob/v3/DATA.md}{replication record} identifies the Harvard Dataverse dataset for this version, including the exact table, sources and run logs. The published Version 3 manuscript and its \LaTeX{} source are at \href{https://github.com/DTaylor2027/horizon-rotation/tree/v3}{\texttt{DTaylor2027/horizon-rotation}, tag \texttt{v3}}.\par}
+
+\par\endgroup
+
+
+\newpage
+\head{I.A \quad FINITE AMPLITUDES}{A unique crossing and two short-period bounds}
+\textbf{Corollary.} Put $\lambda_{\rm top}=\min(1/23,\,0.0000064/\e)$. For every admissible $\e>0$ there is a unique $\lambda_c\in(0.0398,\lambda_{\rm top})$ with $v_H=1$. The function $\lambda_c(\e)$ decreases strictly from the limit $2c_0$. At equality $\log(L_{\rm ph}/T_{\min})>0.00247\e$. For $\lambda_c<\lambda\le\lambda_{\rm top}$ we have $v_*<v_H<1$ and $T_{\min}<L_{\rm ph}$.
+
+\sub{Why the first variation can give the wrong sign at finite amplitude}
+Let $B_\lambda=2\gamma+\lambda$ and $u(\e)=\sqrt{1-B_\lambda\e}+\omega_0\e(2-B_\lambda\e)$. The scalar expression $h=\log v_H=\log u+\e p(0)$ extends to $0\le\e\le e_m$ for every $0\le\lambda\le1/23$, even if a pair lies beyond the gap cap. There $u>0$ and
+\[
+ u''=-B_\lambda^2/(4a^3)-2B_\lambda\omega_0<0,\qquad
+ \partial_\lambda h=-\e(1+2a\e\omega_0)/(2au).
+\]
+Thus $h$ is strictly concave in $\e$ and $h(0)=0$. Its secant slope $h/\e$ decreases strictly with each variable for $\e>0$. On $\lambda=1/25$ the initial slope is positive, yet $v_H-1$ is negative at $e_m$. The table shows the unique positive crossing $\e_\times$ and nearby signs.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$10^5\e$ at $\nu=\e/25$ & $10^9(v_H-1)$ & $10^6(1-T_{\min}/L_{\rm ph})$ & $10^6 N_*$\\
+\midrule
+$5$ & $+2.634483$ & $0.136545$ & $0.288701$\\
+$9.65074580345\ldots$ & $0$ & $0.258352$ & $0.557283$\\
+$10$ & $-0.395706$ & $0.267297$ & $0.577455$\\
+$16$ & $-11.510870$ & $0.416551$ & $0.924027$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small The equality row uses the exact root. In the first column it lies between $9.650745803453952115106$ and $9.650745803453952115107$ by opposite endpoint signs in \fn{horizon_portable.py}. Other entries are rounded.\par}
+
+At $\lambda=0.0398$, admissible throughout, the lower bound of Section 9 gives $h/\e>0.000026$. Until $\e=23(0.0000064)$ the upper endpoint $1/23$ gives $h<0$. Above this break $\lambda_{\rm top}\ge1/25$ and $\e>\e_\times$, so again $h<0$ at the upper endpoint. Strict decrease proves the assertions about $\lambda_c$. The limit follows from the slope formula, uniform on this compact $\lambda$ interval by smoothness. At equality Section 9 gives
+\[
+ \log(L_{\rm ph}/T_{\min})>(0.064-11\e)\nu>0.0398(0.064-11e_m)\e>0.00247\e .
+\]
+The sign of $\partial_z\log(W\mathcal R)$ gives $v_*<v_H$. For $t=\e\omega_0$ and $y=e^{-\e p(0)}$ the exact solution is $a_c=2(y-t)/(1+\sqrt{1+4t(y-t)})$, $\lambda_c=(1-a_c^2)/\e-2\gamma$.
+
+\sub{Comparison with the mass scale}
+Throughout Theorem I.1, $T_{\min}/(4\pi M)<(1+0.6615\e)^{-1}$. Indeed, $a>0.9998$ gives $(1-a)^2/(1+a^2)<0.57\e^2$ by $1-a=B_\lambda\e/(1+a)$. Hence
+\[
+ 2M\Omega_*>2M\Omega_H>M(1-0.57\e^2+2\e\omega_0)>1+0.6615\e
+\]
+using $1+(\gamma-1/23)\e/2\le M<1.0001$. This comparison concerns the same family. Earlier examples violating the mass bound are discussed in [2]. \hfill$\square$
+
+\newpage
+\head{I.B \quad VERIFICATION}{What the computer calculations certify}
+\sub{From the metric to the two implementations}
+Section 5 connects the metric to \fn{model/regform.py}. Program I generates its header from that code. For Program II the additional test \fn{algebra/equivalence.py} instantiates the actual \fn{second/response.h} template with a scalar that records arithmetic operations. Let $X$ denote the 29 weighted perturbation inputs of the Python expression (four jets with six entries each and five radial inputs). For $\eta=\e s^2\ne0$ the test checks
+\[
+ \eta\,\mathrm{response}_i(X/\eta)=\mathrm{reduced\_general}_i(X),\qquad i=1,\ldots,9 .
+\]
+Use $s,\mu,a,\nu,\e$ as symbols, $\tau=(1-a^2-\nu)/2$ and $\gamma=\tau/\e$. The spin root is positive. Two more symbols encode $e^{-\alpha}$ and $e^{\e(qw-\Delta f)}$. Each exponential argument is checked before applying $x\exr(x)=e^x-1$. Clearing denominators over the resulting 36-variable rational function field gives nine zero numerators. Section 7 extends the scaled result to $\eta=0$ with $X=\eta\widehat X$.
+
+The recorder also recovers $d$ and checks the two spatial derivatives of all ten outputs by the chain rule. It assumes correct input derivatives and the elementary derivative of $\exr$. Four deliberate changes to temporary copies were detected. Input enclosures, floating-point operations and subdivision still require separate checks.
+
+\sub{How tight is the first determinant test?}
+For the applicable ordering set
+\[
+ m_1=1-\frac{k^2}{(L-b_*)(Q_+-e_*)}.
+\]
+The denominator is positive by Section 6. In \fn{native/margin.py} the stricter test in Program II demands a positive lower endpoint for
+\[
+ 997(L-b_*)(Q_+-e_*)-1000 k^2 .
+\]
+The original interval upper bounds on $b_*,e_*,k^2$ still apply. Positivity yields $m_1>0.003$. The strengthened limit and full runs cover their respective boxes with dyadic measure one, using 577,415 and 60,312,796 leaves respectively. The full run starts with the corner tile $(63,31)$ subdivided $64\times64\times4$ in $(s,\mu,\e)$ and tests both orderings on 37,847 leaves.
+
+At the admissible point $(s,\mu,\e,\nu)=(0.99051,0.97886,0.00016,0.0000064)$, direct ingoing curvature in \fn{point.py} gives $0.0034311409<m_1<0.0034311410$. These two calculations place the infimum between $0.300\%$ and $0.343115\%$ for this normalization. The estimate refers to one determinant. It gives no tolerance for arbitrary metric perturbations.
+
+\sub{A portable check}
+The script \fn{horizon_portable.py} uses integer intervals in units of $10^{-80}$, integer square roots and explicit series tails. It checks the short radial bounds, charge estimates, orbit brackets, infalling densities and both negative examples. For the last two tests it differentiates (2) directly in three directions and reconstructs the mixed derivative by polarization. The global stress claims still rely on the interval programs described in Sections 7 and 12.
+
+
+\parthead{II}{Exact angular certificates and analytic transfer}
+\noindent{\small\itshape Refinement of the Version 2 family. The analytical construction and exact rational witnesses are distinct from Part I. All equations and theorem labels in this part carry the prefix II.}\par\medskip
+\subsection{Main result and scope}\label{main-result-and-scope}
+
+The question of Herdeiro and Radu {[}1{]} asks whether the horizon
+linear velocity of a physically acceptable rotating black hole can
+exceed one. We test exactly the sufficiency of the pointwise energy
+conditions in Einstein gravity. For a connected horizon with properly
+normalized generator \(\partial_t+\Omega_H\partial_\phi\) our test
+quantity is \begin{equation}
+v_H=|\Omega_H|\max_\theta\sqrt{g_{\phi\phi}(1,\theta)}. \tag{II.1}
+\end{equation}
+
+\textbf{Theorem II.0 (explicit counterexample).} For every
+\(0<\delta\le10^{-10000}\) with the scale relations (II.2), the explicit B7
+profile of Section II.5 and metric (II.6) define a smooth, stationary and
+axisymmetric exterior with a regular axis, an asymptotically flat end
+and a connected, nondegenerate future event horizon in the specified
+ingoing extension. Its smooth effective stress \(G_{ab}/(8\pi)\)
+satisfies DEC, SEC, WEC and NEC throughout the exterior and on the
+horizon. In the open deformed layer the conditions are strict and the
+stress has a Type I rest frame. The horizon satisfies \[
+v_H=a\exp(\epsilon p(0))=1+\frac{13913}{250000}\epsilon+O(\epsilon^2)
+>1+0.055\epsilon>1.
+\] Every radius maximizing the prograde equatorial circular null rate
+gives an exterior circular null geodesic with
+\(T_{\min}/L_{\rm ph}<(1+0.055\epsilon)^{-1}<1\) and positive matter
+rest-frame density. A degree-six profile also has strictly positive
+excess and the same qualitative conclusions.
+
+\textbf{Degree and cone results.} Theorem II.1 gives exact dual bounds on
+angular certificates. Theorem II.2 incorporates the background stress
+without assuming the sign of the deformation alone; Corollary II.3
+consequently proves that degree five or lower is insufficient in the
+fixed-profile small-deformation limit for this metric and radial family
+under DEC alone. Proposition II.4 supplies exact feasibility witnesses for
+degrees six and seven. Theorem II.5 transfers the constructive profiles to
+the spacetime via the regular estimates, and Theorem II.6 supplies the
+sharp local cone lemma. We preserve the equation numbers of Version 2 with the prefix II for the corresponding geometric identities; the former equations (30)--(32) of Version 2 are replaced by the cone argument. Sections II.1--II.2 derive the geometry and
+curvature; Sections II.3--II.5 prove the finite angular statements; Section II.6
+closes the nonlinear inequalities and optical comparison. Together
+Proposition II.4 and Theorem II.5 prove the main theorem.
+
+\newpage
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Angular profile or constraint
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Leading \(v_H-1\) coefficient or degree result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Revision 2 reference construction & \(0.017680\) \\
+A6: nonnegative response witness & \(0.004704\) \\
+S7: stricter angular margins & \(0.024333\) \\
+B6: background-inclusive witness & \(0.014970\) \\
+B7: background-inclusive witness & \(0.055652\) \\
+Angular margins and negative mean, both \(0.03\) & Minimum degree
+seven \\
+Nonnegative angular margins; mean at most \(-0.03\) & Minimum degree
+six \\
+Fixed-profile asymptotic ansatz, necessary DEC only & Degrees \(\le5\)
+excluded \\
+\end{longtable}
+
+The new leading coefficient is about 3.15 times the old one, not a
+3.15-fold increase of the velocity. The parameter \(\epsilon\) remains
+extraordinarily small. The degree and cone results pertain to their
+stated classes, not all possible DEC geometries. The stress is defined
+by the metric and conserved by Bianchi; there is no identified matter
+field equation, causal dynamical completion, stability or formation
+result, or global interior assertion. The optical example addresses the
+standard-energy-condition version of the period/circumference
+conjecture discussed by Peng and Liu {[}2, v2{]}; it leaves the proven
+special-class statements intact.
+
+\subsection{II.1. Metric family and the
+horizon}\label{metric-family-and-the-horizon}
+
+We use units \(G=c=1\) and signature \((-,+,+,+)\). Write \(r=1+z\),
+\(\mu=\cos\theta\), \(x=\mu^2\), \(q=1-x\), \(d=1+x\). The azimuth
+\(\phi\) has period \(2\pi\). Except where marked, radial primes denote
+\(z\) derivatives. Fix \begin{equation}
+0<\delta\le10^{-10000},\quad \sigma=\delta^{1+5/\delta},\quad
+\epsilon=\sigma^{12},\quad \nu=\epsilon^2,\quad
+\tau=\gamma\epsilon,\qquad \gamma=1/50. \tag{II.2}
+\end{equation} The separation of scales is sufficient for the proof; it
+has no proposed physical significance. In the asymptotic obstruction
+(Corollary II.3) we allow any fixed \(\gamma\ge0\) and take \(\delta\)
+sufficiently small.
+
+\subsubsection{II.1.1 Background and
+deformation}\label{background-and-deformation}
+
+Set \begin{align}
+a&=\sqrt{1-2\tau-\nu},&
+m(r)&=1+\tau/2-9\tau/(4r+2)-\nu/2,\notag\\
+R&=r^2+a^2,&\Sigma&=r^2+a^2\mu^2,\notag\\
+\Delta&=R-2rm=z^2[1-2\tau/(2r+1)]+\nu z,&
+D&=R^2-a^2\Delta q,\notag\\
+W_s&=2arm/D. \tag{II.3}
+\end{align} The angular polynomials \(b,w\) depend on \(x\), and
+\begin{equation}
+p=b+qw,\quad s=b+p,\quad s_0=\int_0^1 s(\mu^2)\,d\mu,
+\qquad (q f_\mu)_\mu=s-s_0,\quad f(0)=f_\mu(0)=0. \tag{II.4}
+\end{equation} The exact construction of \(f\) and the rational
+coefficients are given in Sections II.3 and II.5. In (II.4), the value \(f(0)\)
+means the equatorial value. Write \(j\) for an angularly constant
+parameter. For \(u=z/\delta\) let \(\psi_0(t)=e^{-1/t}\) for \(t>0\) and
+zero otherwise, and put \begin{align}
+\chi(u)&=\frac{\psi_0(2-u)}{\psi_0(2-u)+\psi_0(u-1)},&
+g_r(u)&=\begin{cases}e^{-u/(3-u)}&u<3,\\0&u\ge3,\end{cases}\notag\\
+\ell(z)&=(1+z/\sigma)^{-\delta}\chi(u),&
+X&=\epsilon\ell,\quad Y=-\epsilon\delta^2g_r(u),\quad
+\alpha=X+Y. \tag{II.5}
+\end{align} Here \(\chi=1\) for \(u\le1\) and vanishes for \(u\ge2\).
+The metric is \begin{align}
+ds^2&=-e^{2U}\Delta\,dt^2+
+ e^{2B}(e^{2\alpha}dz^2/\Delta+d\theta^2)
+ +e^{2P}(d\phi-Wdt)^2,\notag\\
+B&=\tfrac12\log\Sigma+bX,&
+P&=\tfrac12\log(qD/\Sigma)+pX,\notag\\
+U&=B-\tfrac12\log D+f\Delta X'',&
+W&=W_s-jzX/2. \tag{II.6}
+\end{align} Outside \(z=3\delta\) the two deformation profiles vanish to
+infinite order. The lapse correction \(f\Delta X''\) addresses the
+saturated radial null inequality of the background; it does not change
+the horizon angular velocity.
+
+\subsubsection{II.1.2 Regular extension and future
+horizon}\label{regular-extension-and-future-horizon}
+
+For \(z>0\), \(\Delta>0\), \(D=R\Sigma+2a^2rmq>0\), and \(g^{tt}<0\).
+Orient time by increasing \(t\). Let \(H_0=e^\alpha R\),
+\(W_c=W(z,\pi/2)\) and \(D_c=D(z,\pi/2)\). Since \(W-W_s\) is radial, \[
+\frac{W-W_c}{\Delta}=-\frac{2a^3rm\mu^2}{DD_c}.
+\] The differentials \begin{equation}
+dV=dt+H_0dz/\Delta,\qquad d\psi=d\phi+H_0W_c dz/\Delta
+\tag{II.7}
+\end{equation} define the ingoing coordinates;
+\(d\phi-Wdt=d\psi+\omega\) with \(\omega=-W dV+H_0(W-W_c)dz/\Delta\).
+Outside the last square of (II.6), the \(dz^2\) coefficient is \[
+e^{2B+2\alpha}\frac{1-e^{2f\Delta X''}R^2/D}{\Delta}
+=-\frac{e^{2B+2\alpha}}D
+ [a^2q+2R^2 fX''\operatorname{exprel}(2f\Delta X'')],
+\] where \(\operatorname{exprel}(v)=(e^v-1)/v\) is smooth at zero. The
+mixed coefficient \(g_{Vz}=e^{2U}H_0\) (outside that square) is also
+smooth. Continue the same radial functions on \(-\nu/2<z<0\): then
+\(z+\sigma>0\) and \(\Delta=z[z(1-2\tau/(2r+1))+\nu]<0\). The collar
+stops before a further root of \(\Delta\) or singularity of \(\ell\).
+
+For either pole use \(X_p+iY_p=\sqrt q\,e^{i\psi}\) and
+\(F_p=e^{2P}/q=(D/\Sigma)e^{2pX}\). The angular terms, including the
+shifted square, are \begin{align*}
+&F_p(dX_p^2+dY_p^2)+\frac{e^{2B}/(1-q)-F_p}{q}(X_p dX_p+Y_p dY_p)^2\\
+&\hspace{2em}+2F_p(X_p dY_p-Y_p dX_p)\omega+qF_p\omega^2.
+\end{align*} All scalars are smooth in \(q\) at zero. There \(D=R^2\),
+\(\Sigma=R\), \(p=b\) and hence \(F_p=e^{2B}\). The quotient extends
+smoothly by integrating its \(q\) derivative. The metric determinants in
+the polar Cartesian and ingoing nonaxis coordinates are respectively
+\(-e^{2U+4B+2\alpha}F_p/(1-q)\) and \(-e^{2U+4B+2\alpha+2P}\). They are
+nonzero in their respective charts near the horizon.
+
+Put \(R_H=1+a^2\). The generator is the limit of the future timelike
+field \(\partial_V+W\partial_\psi\). At \(z=0\), \(W=a/R_H\),
+\(e^{2U}=e^{2B}/R_H^2\), and \(\Delta'=\nu\). Thus \begin{equation}
+k=\partial_V+\Omega_H\partial_\psi,\quad
+\Omega_H=a/R_H,\quad g(k,\cdot)|_H=e^{2B+\alpha}dz/R_H,\quad
+\kappa=\frac{\nu e^{-\alpha(0)}}{2R_H}>0. \tag{II.8}
+\end{equation} Indeed
+\(d[g(k,k)]|_H=-e^{2U}\nu dz=-2\kappa g(k,\cdot)|_H\). This is a
+connected nondegenerate future Killing horizon with spherical sections.
+
+\subsubsection{II.1.3 Causal escape to the selected
+end}\label{causal-escape-to-the-selected-end}
+
+Beyond the cutoffs \(m=m_\infty+O(r^{-1})\),
+\(m_\infty=1+\tau/2-\nu/2\). Expansion gives mass \(m_\infty\), angular
+momentum \(a m_\infty\) and unit normalization of \(t\) at infinity. In
+the inner collar \(g^{zz}=\Delta e^{-2B-2\alpha}<0\) and \(\nabla z\) is
+future timelike, since it tends to a positive multiple of \(k\) in (II.8).
+Every future causal curve in that collar has decreasing \(z\) and cannot
+enter the exterior. More precisely, any future timelike crossing from
+inside to outside would have \(dz>0\) at the horizon, contrary to
+\(g(k,\cdot)\propto dz\) there. A causal curve from a horizon point to
+an exterior point would, upon a timelike continuation in the exterior,
+place the horizon point in the open chronological past of an exterior
+point, which would contain some inner-collar points; this is impossible
+by the same one-way property.
+
+From every exterior point take the future null curve with \(\theta\)
+fixed, \(d\phi/dt=W\) and \(dz/dt=\Delta e^{U-B-\alpha}\). Its outward
+speed is strictly positive on compact radial subintervals, so it reaches
+arbitrarily large \(r\). In the undeformed end let
+\(du_-=dt-Rdr/\Delta\), \(d\phi_-=d\phi-a dr/\Delta\). Along the
+escaping curve, \[
+\frac{du_-}{dr}=-\frac{a^2q}{\sqrt D+R}=O(r^{-2}),
+\qquad \frac{d\phi_-}{dr}=\frac{W_s\sqrt D-a}{\Delta}=O(r^{-2}).
+\] Both limits are finite. In these outgoing coordinates the background
+has \(g_{rr}=0\), \(g_{u_-r}=-1\), \(g_{r\phi_-}=a q\); multiplying by
+\(r^{-2}\) and using \(1/r\) gives regular future null infinity with
+round angular sections. The escaping curves approach it at finite
+retarded time. Consequently \(z=0\) is the boundary of the causal past
+of this future null infinity in the stated ingoing extension. We use
+only the exterior and a local interior collar, not a globally completed
+spacetime.
+
+\subsubsection{II.1.4 Horizon velocity and the
+background}\label{horizon-velocity-and-the-background}
+
+The horizon axial radius is \(R_H\sqrt{q/(1+a^2x)}\,e^{\epsilon p(x)}\).
+Its logarithmic derivative with respect to \(x\) is \[
+-\frac1{2(1-x)}-\frac{a^2}{2(1+a^2x)}+\epsilon p_x.
+\] Whenever \(\|p_x\|_\infty<10\) at the scales (II.2), the equator
+maximizes it. The same conclusion holds for any fixed smooth \(p\) for
+sufficiently small \(\epsilon\). Therefore \begin{equation}
+v_H=|\Omega_H|\max_\theta\sqrt{g_{\phi\phi}(1,\theta)}
+ =a\exp(\epsilon p(0))
+ =1+[p(0)-\gamma]\epsilon+O(\epsilon^2). \tag{II.9}
+\end{equation} This product of locally and asymptotically defined
+quantities is not a local speed measurement.
+
+For the undeformed source, the principal orthonormal components for the
+mass function in (II.3) are \begin{equation}
+8\pi\rho=\frac{2r^2m'}{\Sigma^2},\qquad p_r=-\rho,\qquad
+\frac{p_\theta}{\rho}=\frac{p_\phi}{\rho}
+=\frac{2r-a^2\mu^2/r^2}{2r+1}\in[1/3,1). \tag{II.10}
+\end{equation} Indeed the general background projection has scaled (by
+\(e^{2B}\), with no \(\epsilon\) rescaling) entries
+\(C=-I=2r^2m'/\Sigma\), \(E=A=-rm''-2a^2\mu^2m'/\Sigma\) and zero
+currents. Substituting \(m'=9\tau/(2r+1)^2\) gives (II.10). These
+identities also follow from the regular curvature formulas below by
+setting \(X=Y=0\) (reproduced by the general-mass symbolic check in the
+archive). They agree with {[}6, Eq. 4.2{]}. The density decays as
+\(r^{-4}\); the radial NEC is saturated, so naive small-deformation
+arguments cannot suffice.
+
+\subsection{II.2. Regular curvature and linear angular
+response}\label{regular-curvature-and-linear-angular-response}
+
+The source throughout is \(T_{ab}^{\rm mat}=G_{ab}/(8\pi)\), with zero
+cosmological constant. The contracted Bianchi identity gives separate
+conservation. Off the axis and horizon, introduce the local conformal
+radial coordinate \(\xi\) and the orthonormal coframe \begin{equation}
+d\xi=e^\alpha dz/\sqrt\Delta,\quad T=U+\tfrac12\log\Delta,
+\qquad (e^Tdt,\ e^B d\xi,\ e^B d\theta,\ e^P(d\phi-Wdt)). \tag{II.11}
+\end{equation} The letter \(T\) inside the metric formulas denotes the
+lapse logarithm, not the matter tensor. Let
+\(r_{ab}=e^{2B}\operatorname{Ric}_{ab}\), \(S_0^{\rm flat}=T+P\),
+\(\mathbf F=e^{P-T}\nabla W\). Derivatives here are flat in
+\((\xi,\theta)\) and \(\mathcal L\) is their Laplacian. With
+\(R_{\alpha\beta}=\partial_\lambda\Gamma^\lambda_{\alpha\beta}-\partial_\beta\Gamma^\lambda_{\alpha\lambda}+\cdots\),
+the reduced curvature is \begin{align}
+r_{00}&=\mathcal L T+\nabla S_0^{\rm flat}\cdot\nabla T-|\mathbf F|^2/2,\notag\\
+r_{33}&=-\mathcal L P-\nabla S_0^{\rm flat}\cdot\nabla P-|\mathbf F|^2/2,\notag\\
+2r_{03}&=\operatorname{div}\mathbf F+2\nabla P\cdot\mathbf F,\notag\\
+r_{ij}&=-\delta_{ij}(\mathcal L B+\nabla B\cdot\nabla S_0^{\rm flat})
+ -(S_0^{\rm flat})_{ij}+B_i(S_0^{\rm flat})_j+B_j(S_0^{\rm flat})_i\notag\\
+&\hspace{2em}-T_iT_j-P_iP_j+F_iF_j/2 .
+\tag{II.12}
+\end{align} The other entries vanish up to symmetry; \(i,j=1,2\). One
+exact way to verify (II.12) from the coordinate formula is to set \(W=0\),
+\(B=P=T=0\) at a regular point by rigid coordinate changes. The
+component differences are then polynomials of degree at most two in the
+20 first and second derivatives of the four fields. Testing zero, both
+signs of each unit vector, and each sum of distinct positive units
+determines the 231 coefficients/tests of each component, including the
+cross terms. The original retained curvature program performs these
+tests, and its determining-jet run passed again in the analytic refinement. The
+archived independent symbolic program instead uses arbitrary coordinate
+jets and checks the regularized equations (II.16)--(II.18) directly.
+
+\subsubsection{II.2.1 First boost and regular horizon
+frame}\label{first-boost-and-regular-horizon-frame}
+
+Let \(e_a\) be the dual frame. Replace \(e_0,e_3\) by
+\(\lambda(e_0+ve_3),\lambda(e_3+ve_0)\), where \begin{equation}
+v=\sqrt\Delta,v_0,\quad v_0=a\sqrt q/R,\quad
+1-v^2=D/R^2,\quad \lambda=(1-v^2)^{-1/2}. \tag{II.13}
+\end{equation} This is future oriented. On the background it gives the
+principal frame of angular velocity \(a/R\). Keep \(v\) after
+deformation. In that frame, denoted \(\hat e_a\), write
+\(Z_{\rm raw}=e^{2B}G\) and set \begin{equation}
+(Z_{00},Z_{11},Z_{22},Z_{33})=(C,I,E,A),\quad
+Z_{03}=\sqrt\Delta J,\ Z_{12}=\sqrt\Delta K,\quad
+L=(C+I)/\Delta . \tag{II.14}
+\end{equation} Here and through (II.20) the outputs are unscaled, before
+division by \(\epsilon\). For the background \(J=K=L=0\).
+
+Let \(l=\sqrt\Delta(\hat e_0+\hat e_1)\),
+\(n=(\hat e_0-\hat e_1)/(2\sqrt\Delta)\), so \(g(l,n)=-1\). In (II.7),
+\(\lambda e^{-U}=R e^{-B}e^{-f\Delta X''}\),
+\(e^{-B-\alpha}H_0=R e^{-B}\), and \(W-W_c=O(\Delta)\). The
+corresponding singular terms cancel to order \(\Delta\) in the
+difference, giving smooth limits of \(l,n,\hat e_2,\hat e_3\) off the
+axis; \(l|_H=2R_H e^{-B}k\). At the poles use a fixed-azimuth limit in
+the regular Cartesian charts. We never take a limiting diagonalizing
+boost in the original singular exterior frame.
+
+\subsubsection{II.2.2 Exact cancellation of radial
+singularities}\label{exact-cancellation-of-radial-singularities}
+
+Put \(Q=e^{-\alpha}\), \(M=B+P\), \(S_0=U+P\). Since
+\(\partial_\xi=\sqrt\Delta Q\partial_z\) and \(W_\theta=(W_s)_\theta\),
+define \begin{align}
+H_1&=(U-B)_\theta/\Delta=a^2q_\theta/(2D)+f_\theta X'',\notag\\
+F_1&=Q e^{P-U}W',\quad F_2=\sqrt\Delta F_*,\quad
+F_*=e^{P-U}a^2q_\theta W_s/D. \tag{II.15}
+\end{align} With \(N=U'+P'-\alpha'\) and \(Z_F=(F_1^2+\Delta F_*^2)/2\),
+substitution in (II.12) gives \begin{align}
+r_{00}&=Q^2[\Delta(U''+U'N)+\Delta'(3U'+P'-\alpha')/2+\Delta''/2]\notag\\
+&\quad+U_{\theta\theta}+U_\theta(S_0)_\theta-Z_F,\notag\\
+r_{33}&=-Q^2[\Delta(P''+P'N)+\Delta'P']-P_{\theta\theta}-P_\theta(S_0)_\theta-Z_F,\notag\\
+r_{22}&=-Q^2[\Delta(B''+B'N)+\Delta'B']-B_{\theta\theta}-(S_0)_{\theta\theta}\notag\\
+&\quad+B_\theta(S_0)_\theta-U_\theta^2-P_\theta^2+\Delta F_*^2/2. \tag{II.16}
+\end{align} The terms \(\pm Q^2(\Delta')^2/(4\Delta)\) in the radial
+derivative of \(T\) and its product with \(S_0^{\rm flat}\) cancel. For
+the radial null sum the trace terms cancel as well. The radial part
+becomes \(-M_{\xi\xi}+B_\xi(S_0^{\rm flat})_\xi+P_\xi(T_\xi-P_\xi)\);
+the \(\Delta'M'/2\) terms cancel on writing
+\(M_{\xi\xi}=Q^2[\Delta(M''-\alpha'M')+\Delta'M'/2]\). The angular part
+is \((U-B)_{\theta\theta}+(U-B)_\theta(S_0)_\theta-F_2^2/2\),
+proportional to \(\Delta\). In \(r_{12}\) the apparent pole is
+\(Q\Delta'(B_\theta-U_\theta)/(2\sqrt\Delta)=-Q\sqrt\Delta\Delta'H_1/2\).
+Hence for \(L_0=(r_{00}+r_{11})/\Delta\), \(J_0=r_{03}/\sqrt\Delta\),
+and \(K=r_{12}/\sqrt\Delta\) we have \begin{align}
+L_0&=Q^2[-M''+(U'+\alpha')M'+P'(B'-P')]\notag\\
+&\quad+(H_1)_\theta+H_1(S_0)_\theta-F_*^2/2,\notag\\
+2J_0&=Q(F_1'+2P'F_1)+(F_*)_\theta+2P_\theta F_*,\notag\\
+K&=Q[-(S_0)_{z\theta}+B'(S_0)_\theta+B_\theta S_0'
+ -U'U_\theta-P'P_\theta-\Delta'H_1/2]+F_1F_*/2 . \tag{II.17}
+\end{align} Trace reversal and the first boost give \begin{align}
+C_0&=(\Delta L_0+r_{22}+r_{33})/2,&
+\Lambda&=\frac{2v_0J_0+v_0^2(r_{00}+r_{33})}{1-v^2},\notag\\
+J&=\frac{(1+v^2)J_0+v_0(r_{00}+r_{33})}{1-v^2},&
+L&=L_0+\Lambda,\notag\\
+C&=C_0+\Delta\Lambda,& E&=r_{00}+r_{22}-C_0,\notag\\
+A&=r_{00}+r_{33}-C_0+\Delta\Lambda. \tag{II.18}
+\end{align} There are no inverse radial powers of \(\Delta\) in these
+regular outputs. In Section II.6.1 we remove the apparent polar
+singularities. Equations (II.16)--(II.18) are also independently reproduced by
+exact symbolic differentiation of the coordinate metric with
+unconstrained field jets in the supplied check.
+
+\subsubsection{II.2.3 Response orders, compensator and angular
+formulas}\label{response-orders-compensator-and-angular-formulas}
+
+At zero deformation and \(\tau=\nu=0\), \(\Delta=z^2\). For independent
+input jets \((X_0,\ldots,X_4,Y_0,Y_1)\) the orders are:
+
+\begin{longtable}[]{@{}llrrrrrl@{}}
+\toprule\noalign{}
+Output & \(X_0\) & \(X_1\) & \(X_2\) & \(X_3\) & \(X_4\) & \(Y_0\) &
+\(Y_1\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((C,E,A)\) & \((c,e,h)\) & 1 & 2 & 3 & 4 & 0 & 1 \\
+\((J,K)\) & 0 & 0 & 1 & 2 & 3 & 0 & 0 \\
+\(L\) & 0 & 0 & \(-s_0\) & 2 & 4 & 0 & \(2/d\) \\
+\end{longtable}
+
+An integer \(k\) denotes \(O(z^k)\) and a stated leading value has an
+\(O(z)\) error. The following order argument is independent of the
+polynomial coefficients. Let \(\mathcal V_i\) consist of linear forms
+whose column coefficients vanish to order at least \(\max(w_j-i,0)\)
+with \(w=(0,1,2,3,4,0,1)\). Multiplication by a regular coefficient and
+polar differentiation preserve order, and multiplication by \(z\) takes
+\(\mathcal V_i\) to \(\mathcal V_{i-1}\) for \(i>0\). Dots here mean
+variations: \begin{align*}
+\dot U&=bX_0+fz^2X_2,&\dot W'&=-j(X_0+zX_1)/2,\\
+\dot U'&=bX_1+f(2zX_2+z^2X_3),&\dot W''&=-j(2X_1+zX_2)/2,\\
+\dot U''&=bX_2+f(2X_2+4zX_3+z^2X_4),&\dot H_1&=f_\theta X_2.
+\end{align*} The variations of \(B,P,U,\alpha,Q,W',F_1,F_*\) lie in
+\(\mathcal V_0\); those of \(B',P',U',\alpha',W'',F_1'\) in
+\(\mathcal V_1\); those of \(B'',P'',U''\) in \(\mathcal V_2\). In (II.16)
+second radial derivatives have factor \(\Delta=z^2\), first radial
+derivatives have \(\Delta\) or \(\Delta'=2z\), and \(\dot\Delta''=0\),
+so all three diagonal Ricci variations are in \(\mathcal V_0\).
+Equations (II.17)--(II.18) give
+\(\dot J_0,\dot K,\dot\Lambda,\dot J\in\mathcal V_1\) because
+\(\dot H_1\) in \(K\) has factor \(\Delta'\). In \(\dot L_0\) the
+exceptions are \(-\dot M''=-sX_2\) and the terms with \(\dot H_1\).
+Neither \(L_0\) nor \(J_0\) contains \(X_4\): its only entry in \(L\)
+comes through \(z^4 fX_4\) in \(r_{00}\). For general nonzero
+\(\tau,\nu\) exactly \[
+\frac{\partial L}{\partial X_4}
+=\frac{fQ^2v_0^2}{1-v^2}\Delta^2,
+\] so no \(\nu z X_4\) term occurs. Multiplication by \(\Delta\) in both
+\(C_0\) and the boost completes the first row. At \(z=0\),
+\((S_0)_\theta=\cot\theta\). The exceptional \(X_2\) terms give
+\begin{equation}
+-s+f_{\theta\theta}+\cot\theta f_\theta=-s+(qf_\mu)_\mu=-s_0. \tag{II.19}
+\end{equation} For the unit \(Y_1\) variation, \(\alpha'M'\) contributes
+\(M'=D'/(2D)=1\) there. Differentiating \(Q\) in \(F_1'\) gives
+\(\dot J_0=-F_1/2\); the boost adds \(-v_0F_1=q/d\) to \(\dot L\). Thus
+\(L_{Y_1}=2/d\) at the horizon.
+
+At the Kerr horizon put \(B_*=B_\theta=-\mu\sqrt q/d\),
+\(P_*=P_\theta=2\mu/(d\sqrt q)\), \(F=F_1=-2\sqrt q/d\). Then
+\(B_*+P_*=\cot\theta\). Under unit \(X_0\) variation, the fractional
+variations of \(Q,e^{P-U},W'\) are \(-1,p-b,j\), so \(\dot F_1=k_aF\)
+with \(k_a=p-b+j-1\). The variation of \(Q^2\Delta''/2\) contributes
+\(-2\) to \(r_{00}\); (II.16) gives \begin{align*}
+\dot r_{00}&=-2+b_{\theta\theta}+\cot\theta b_\theta+B_*s_\theta-F^2 k_a,\\
+\dot r_{33}&=-p_{\theta\theta}-\cot\theta p_\theta-P_*s_\theta-F^2 k_a,\\
+\dot r_{22}&=-b_{\theta\theta}-s_{\theta\theta}
+ +\cot\theta b_\theta+B_*s_\theta-2B_*b_\theta-2P_*p_\theta .
+\end{align*} From (II.18), \(2c=\dot r_{22}+\dot r_{33}\),
+\(e=\dot r_{00}+\dot r_{22}-c\), \(c+h=\dot r_{00}+\dot r_{33}\). Use
+\(\partial_\theta=-\sqrt q\partial_\mu\), \(l_b=b-p\) to obtain the
+regular response \begin{align}
+c&=-q s_{\mu\mu}+\mu s_\mu+4\mu p_\mu/d-2q k_a/d^2,\notag\\
+e&=-2\mu b_\mu+2\mu q p_\mu/d-2-2q k_a/d^2,\notag\\
+c+h&=q(l_b)_{\mu\mu}-2\mu(l_b)_\mu
+ +\mu(3-\mu^2)s_\mu/d-2-8q k_a/d^2 . \tag{II.20}
+\end{align} These are independent of the chosen rational witnesses.
+Section II.3 converts them into polynomials and derives exact certificates.
+The general response check in the archive verifies the entire table over
+a rational function field with arbitrary angular two-jets and parameter
+\(j\), not a latitude grid.
+
+\subsection{II.3. Angular arithmetic and exact dual
+certificates}\label{angular-arithmetic-and-exact-dual-certificates}
+
+The regular response (II.20) depends only on the angular input. In this
+section primes denote derivatives in the \emph{angular} variable
+\(x=\mu^2=\cos^2\theta\), and \[
+q=1-x,\quad d=1+x,\quad p=b+qw,\quad s=b+p,
+\quad l_b=b-p,\quad k_a=p-b+j-1.
+\] Here \(b,w\) are real polynomials and \(j\) is a real constant.
+Define \begin{align*}
+C_n&=d^2[-q(2s'+4xs'')+2xs']+8xp'd-2qk_a,\\
+E_n&=d^2[-4xb'-2]+4xqp'd-2qk_a,\\
+J_n&=d^2[q(2l_b'+4xl_b'')-4xl_b'-2]
+       +2x(3-x)s'd-8qk_a.
+\end{align*} These are \(d^2c,d^2e,d^2(c+h)\) from (II.20) by
+\(\partial_\mu=2\mu\partial_x\). Set \[
+g=(C_n-E_n,C_n+E_n,2C_n-J_n,J_n,E_n+J_n-C_n).
+\] The ordered entries represent \(d^2(c-e,c+e,c-h,c+h,e+h)\). The third
+polynomial \(J_n\) is not the radial-axial current \(J\) used below.
+
+The angular mean is \(s_0=\int_0^1s(\mu^2)\,d\mu=\sum_i s_i/(2i+1)\) in
+the power basis. The compensator is determined by \[
+(qf_\mu)_\mu=s(\mu^2)-s_0,\qquad f(0)=f_\mu(0)=0.
+\] Indeed \(f_x=[\sum_i s_ix^i/(2i+1)-s_0]/(2q)\). The numerator
+vanishes at \(x=1\); division and the final integration are exact. Thus
+\(f\) is a polynomial in \(x\), even in \(\mu\). Pole matching is
+automatic from \(p-b=qw\).
+
+Let \(\gamma=1/50\) for the constructive statements. The objective
+\(p(0)-\gamma\) is the coefficient of \(\epsilon\) in \(v_H-1\), since
+\(a^2=1-2\gamma\epsilon-\epsilon^2\) and \(v_H=a\exp(\epsilon p(0))\)
+when the equatorial axial radius is maximal. It is not the actual
+fractional increase in speed.
+
+For \(m,t\ge0\) introduce the \textbf{angular certificate class} \[
+\mathcal C_n(m,t)=\{(b,w,j):\deg b\le n,\ \deg w\le n-1,
+\ g_i\ge m d^2\ (0\le x\le1),\ s_0\le-t\}.
+\] The original sufficient angular margin is the special case
+\begin{equation}
+\min\{c-e,c+e,c-h,c+h,e+h\}>3/100 . \tag{II.21}
+\end{equation} This is the criterion used by the Revision 2 witness, but
+is not required of the new background-inclusive profiles. The class has
+no coefficient-norm bound. The identities \((c-h)+(e+h)=c+e\) and
+\((c-e)+(e+h)=c+h\) make two margins redundant for nonnegative \(m\).
+The class is a sufficient angular constraint set, not by itself a
+sufficient condition for nonlinear transfer.
+
+\subsubsection{Theorem II.1 (angular degree obstruction and
+enclosure)}\label{theorem-1-angular-degree-obstruction-and-enclosure}
+
+For any \(m,t\ge0\), the following bounds hold on \(\mathcal C_n(m,t)\),
+for \(n=5,6,7\): \[
+p(0)\le R_n-U_n m-t/2.
+\] Here \(R_5<0\) and all \(U_n>0\). In particular no degree at most
+five can achieve \(p(0)>0\) even at \(m=t=0\). At \(m=t=3/100\), degrees
+at most six cannot achieve the desired excess: \(p(0)<11/1000<\gamma\).
+This obstruction still holds at \(m=2/125\) with \(t=3/100\) fixed. On
+\(\mathcal C_7(3/100,3/100)\), \(p(0)<501/10000\).
+
+\textbf{Proof.} Order the \(2n+2\) power coefficients as the \(n+1\)
+coefficients of \(b\), the \(n\) coefficients of \(w\), and \(j\). Let
+\(v\) be the coefficient vector and \(u^Tv=p(0)\), with
+\(u_0=u_{n+1}=1\) and other entries zero (zero-based indexing). At the
+indicated nodes write \(g_i(x)=r_i(x)-M_i(x)v\). Append the mean row
+\(s_0\le-t\). Thus \[
+Mv\le r-ma-te_{2n+1},
+\] where the angular entries of \(a\) are \(d(x_i)^2\) and its last
+entry is zero. The last entry of \(r\) is zero. Construct square \(M\)
+with the following nodes; the table gives the integers in the numerator
+with the indicated common denominator.
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Margin & \(n=5\), /10 & \(n=6\), /20 & \(n=7\), /20 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(c-e\) & 3, 7, 8, 10 & 5, 12, 18, 19 & 4, 10, 16, 17, 20 \\
+\(c-h\) & 0, 1, 5 & 0, 1, 9 & 0, 1, 7, 16 \\
+\(e+h\) & 3, 7, 8, 10 & 4, 5, 12, 13, 18, 19 & 3, 4, 10, 11, 17, 20 \\
+\end{longtable}
+
+The row order is the order in the table, followed by the mean. Exact
+Gaussian elimination gives positive solutions \(z_*=M^{-T}u\) in all
+three cases. The last coefficient is \(1/2\): a constant shift of \(b\)
+leaves every angular response invariant, and changes the mean by twice
+that shift. Consequently multiplying the inequalities by \(z_*\ge0\)
+yields the claimed bound with \(R_n=z_*^Tr\) and \(U_n=z_*^Ta\). The
+exact values are \begin{align*}
+R_5&=-\frac{14196434743676604521}{1430859247412178515316},&
+U_5&=\frac{9990119742016134729487}{17170310968946142183792},\\
+R_6&=\frac{52186926343858056797107030482465188891}
+{1157644794577482684348922290513194929080},\\
+U_6&=\frac{38342398367782471700797260156021529487341}
+{60197529318029099586143959106686136312160},\\
+R_7&=\frac{336480910186351875533967210737996448103}
+{3958221200555966655984904771595808287535},\\
+U_7&=\frac{1213452026627551830384214907210149751753}
+{1826871323333523071993032971505757671170}.
+\end{align*} The supplied exact checker reconstructs \(M\) by basis
+subtraction, proves \(M^Tz_*=u\), verifies each positive weight and
+prints all weights for reproducibility. The displayed rational
+comparisons follow directly. Degree padding gives
+\(\mathcal C_k\subseteq\mathcal C_n\) for \(k\le n\). There are no
+hidden coefficient bounds or floating-point comparisons in this
+argument. \(\square\)
+
+At \(m=0,t=3/100\) the degree-five bound is approximately
+\(-0.0249216\). A finite-node upper bound need not be attained in the
+full angular class: the exact finite-node primal vertex for
+\(n=5,m=t=0\) violates a between-node inequality at \(x=3/4\). This is
+checked in the new negative control.
+
+\subsection{II.4. Background-inclusive obstruction and
+necessity}\label{background-inclusive-obstruction-and-necessity}
+
+To allow the background to compensate for negative angular responses,
+use the \emph{scaled} undeformed principal-frame stresses of (II.22) at
+\(z=0\) and in the limiting background \(a=1\). They are
+\(C_s=2\gamma/d\), \(E_s=A_s=C_s(2-x)/3\). In the order of \(g\), the
+background margins \(B_i(x;\gamma)\) are \[
+\left(\frac{2\gamma}{3},\frac{2\gamma(5-x)}{3d},
+\frac{2\gamma}{3},\frac{2\gamma(5-x)}{3d},
+\frac{4\gamma(2-x)}{3d}\right).
+\] The first four are the DEC inequalities for the transverse
+directions; the last is the additional SEC trace margin used by the
+construction.
+
+\subsubsection{Theorem II.2 (stronger degree-five
+obstruction)}\label{theorem-2-stronger-degree-five-obstruction}
+
+Fix any \(\gamma\ge0\). Suppose \(\deg b\le5\), \(\deg w\le4\),
+\(s_0\le-t\) with \(t\ge0\), and the first four background-inclusive
+horizon margins \(B_i+g_i/d^2\ge0\) on \([0,1]\). No sign requirement on
+the angular response alone or on the fifth margin is imposed. Then \[
+p(0)\le R_*+V_*\gamma-t/2,
+\] where \begin{align*}
+R_*&=-\frac{1180522684313779263231272377553}
+{121436485193895957410130679344999},\\
+V_*&=\frac{180136723672645176027370533084856}
+{364309455581687872230392038034997}.
+\end{align*} In particular \(R_*<0\) and \(0<V_*<1\), so
+\(p(0)-\gamma\le R_*<0\).
+
+\textbf{Proof.} The same dual construction now uses the inequalities
+\(g_i+d^2 B_i\ge0\). For degree five use the following eleven angular
+rows, then the mean row.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Margin & Numerators of nodes (denominator 20) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(c-e\) & 6, 7 \\
+\(c+e\) & 15, 20 \\
+\(c-h\) & 1, 9, 10, 16, 17 \\
+\(c+h\) & 6, 14 \\
+\end{longtable}
+
+Set \(a_i=d^2 B_i(x_i;1)\) and \(a_{12}=0\) in one-based indexing. Then
+\(Mv\le r+\gamma a-te_{12}\). The positive exact dual solution has last
+entry \(1/2\), and \(z_*^Tr=R_*\), \(z_*^Ta=V_*\). All identities and
+comparisons are certified over the rationals by the supplied checker.
+The checker also verifies a second, coarser degree-five certificate with
+a separate node set. \(\square\)
+
+\subsubsection{Corollary II.3 (asymptotic minimal degree within the fixed
+ansatz)}\label{corollary-3-asymptotic-minimal-degree-within-the-fixed-ansatz}
+
+For any \textbf{fixed} profile \(b,w,j\) of degree at most five in the
+family (II.5)--(II.6), with the even compensator above, and any fixed
+\(\gamma\ge0\), exterior DEC and \(v_H>1\) cannot both hold along a
+sequence \(\delta\downarrow0\) with the parameter hierarchy of (II.2). In
+this asymptotic statement no sufficient margin or coefficient-norm
+ceiling is assumed. The result does not exclude profiles varying without
+uniform control with \(\delta\), other radial functions or other metric
+ansatzes.
+
+\textbf{Proof.} The regular horizon null frame of Section II.2.1 has
+\(Z(l,n)=C\), \(Z(n,n)=L/4\), \(Z(e_2,e_2)=E\), \(Z(e_3,e_3)=A\) in the
+scaled tensor normalization; \(Z(l,l)=Z(l,e_i)=0\). For \(g(l,n)=-1\),
+choose future null vectors \[
+v=l+\alpha e_i+\tfrac12\alpha^2n,
+\quad w_\pm=l\pm\alpha e_i+\tfrac12\alpha^2n.
+\] Their DEC pairing is \(\alpha^2(C\pm d_i)+O(\alpha^3)\), with
+\(d_i=E,A\). DEC therefore implies \(C\pm E,C\pm A\ge0\), independently
+of the other horizon fluxes. NEC implies \(L\ge0\). These necessary
+conditions follow by continuity from the exterior in regular frames.
+
+For a fixed profile the regular analytic outputs and the response table
+of Section II.2.3 give at \(z=0\) \[
+(C,E,A)=(C_s,E_s,A_s)+(c,e,h)+o(1),
+\qquad \frac{L}{\ell''(0)}\longrightarrow-s_0,
+\] as \(\delta\downarrow0\). In the second relation
+\(\ell''(0)=\delta(1+\delta)/\sigma^2\); the errors are lower order by
+the same response orders and radial derivative estimates derived in
+Section II.6, without sign assumptions. For arbitrary fixed polynomial data
+the holomorphic neighborhood may be smaller and the constants larger
+than the uniform constants in Section II.6, but they remain finite: the
+background denominators and their regular pole groupings are nonzero at
+the angular centers, and the pole-matching and compensator identities
+hold. Compactness of the real latitude interval and the scale hierarchy
+suffice for the \(o(1)\) statements. Thus \(s_0\le0\) and all four
+inequalities of Theorem II.2 hold in the limit. The theorem yields
+\(p(0)-\gamma<0\). For any fixed smooth bounded \(p\), the background
+logarithmic derivative of the squared axial radius makes the equator its
+maximum for sufficiently small \(\epsilon\). The expansion of \(v_H\)
+then gives \(v_H<1\) for sufficiently small \(\delta\), a contradiction.
+\(\square\)
+
+For the constructive choice \(\gamma=1/50\), A6 and B6 in Section II.5 have
+degree six and satisfy the stronger sufficient transfer conditions.
+Hence the asymptotic lower degree bound is attained \emph{within this
+fixed-profile family}. It is not a global polynomial-degree theorem for
+DEC geometries.
+
+\subsection{II.5. Explicit rational
+profiles}\label{explicit-rational-profiles}
+
+All coefficients in this section multiply \(T_i(2x-1)/10^6\), with the
+Chebyshev polynomials \(T_i\). Blank high coefficients are zero. The
+first three alternatives preserve nonnegative angular margins; the last
+two use the background-inclusive criterion.
+
+\begin{longtable}[]{@{}llrrrr@{}}
+\toprule\noalign{}
+Profile & Polynomial & \(i=0\) & 1 & 2 & 3 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+F7 & \(b\) & 71139 & -285446 & -12856 & 18980 \\
+& \(w\) & -642297 & -138742 & 132777 & -59591 \\
+A6 & \(b\) & 71776 & -285930 & -11260 & 17250 \\
+& \(w\) & -650255 & -157037 & 106660 & -66842 \\
+S7 & \(b\) & 72138 & -285446 & -12856 & 18980 \\
+& \(w\) & -642297 & -138742 & 132777 & -59591 \\
+B6 & \(b\) & 68165 & -282976 & -12175 & 17509 \\
+& \(w\) & -640610 & -163223 & 108079 & -67510 \\
+B7 & \(b\) & 61327 & -277342 & -15345 & 19791 \\
+& \(w\) & -612328 & -154438 & 137808 & -61564 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}llrrrr@{}}
+\toprule\noalign{}
+Profile & Polynomial & \(i=4\) & 5 & 6 & 7 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+F7 & \(b\) & -9514 & 3991 & -1454 & 384 \\
+& \(w\) & 31060 & -8631 & 5424 & 0 \\
+A6 & \(b\) & -8123 & 2933 & -839 & 0 \\
+& \(w\) & 16028 & -11091 & 0 & 0 \\
+S7 & \(b\) & -9514 & 3991 & -1454 & 384 \\
+& \(w\) & 31060 & -8631 & 5424 & 0 \\
+B6 & \(b\) & -8203 & 2957 & -846 & 0 \\
+& \(w\) & 16133 & -11184 & 0 & 0 \\
+B7 & \(b\) & -9795 & 4096 & -1510 & 408 \\
+& \(w\) & 31847 & -8934 & 5665 & 0 \\
+\end{longtable}
+
+\begin{longtable}[]{@{}lrll@{}}
+\toprule\noalign{}
+Profile & \(10^6j\) & \(p(0)-\gamma\) (exact) & \(s_0\) (exact) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+F7 (frozen) & -155935 & \(11667/500000\) & \(-25739903/804375000\) \\
+A6 & -170507 & \(147/31250\) & \(-14123357/469218750\) \\
+S7 (shifted) & -155935 & \(24333/1000000\) & \(-96531047/3217500000\) \\
+B6 & -178323 & \(1497/100000\) & \(-30917603/1023750000\) \\
+B7 & -186806 & \(13913/250000\) & \(-37787447/1251250000\) \\
+\end{longtable}
+
+\textbf{Proposition II.4 (exact feasibility).} All five profiles satisfy
+the structural, mean, norm and optical hypotheses of Theorem II.5 below.
+For F7, A6 and S7 the five angular margins \(g_i/d^2\) strictly exceed
+the respective values \(61/2000,1/2000,61/2000\). For B6 and B7 all five
+background-inclusive margins \(B_i+g_i/d^2\) strictly exceed \(3/2000\)
+at \(\gamma=1/50\). Exact Bernstein certification uses the following
+degrees and cells.
+
+\begin{longtable}[]{@{}llrr@{}}
+\toprule\noalign{}
+Profile & Bound asserted & Degree & Cells \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+F7/S7 & \(g_i/d^2>61/2000\) & 9 & 16 \\
+A6 & \(g_i/d^2>1/2000\) & 8 & 32 \\
+B6 & \(B_i+g_i/d^2>3/2000\) & 8 & 64 \\
+B7 & \(B_i+g_i/d^2>3/2000\) & 9 & 64 \\
+\end{longtable}
+
+For example the smallest Bernstein coefficient among all five margin
+polynomials and cells for B6 is \(11478812827591/75161927680000000\),
+and for B7 it is \(1430778497377/3758096384000000\), both strictly
+positive. These are for the numerator polynomial after subtracting
+\((3/2000)d^2\). The other individual minima, exact norms, compensator
+residuals, and optical coefficients are in the reference log.
+
+\textbf{Proof.} For each required numerator polynomial \(P(x)\) use the
+affine pullback \(x=(r+t)/N_c\), \(0\le t\le1\), \(r=0,\ldots,N_c-1\),
+where \(N_c\) is the cell count. For pulled-back power coefficients
+\(a_k\) and Bernstein degree \(N\), the \(j\)th coefficient is \[
+\sum_{k=0}^{j} a_k\frac{\binom jk}{\binom Nk}.
+\] Every such coefficient is strictly positive, using exact rational
+arithmetic. The Bernstein basis partitions unity with nonnegative basis
+functions, proving positivity on the full closed cell, including
+endpoints. The compensator division and equation are checked
+identically. All additional hypotheses and optical cubics are verified
+in the same arithmetic; no optimizer or numerical grid enters
+acceptance. \(\square\)
+
+For clarity, B7 is the principal Part II witness; F7, A6, S7 and B6
+are separately certified alternatives. The auxiliary polynomial norms
+are sums of absolute coefficients in powers of \(\mu\) (the same sums in
+powers of \(x\), as \(x=\mu^2\)). The maximum norm multiplied by
+\((101/100)^{14}\) bounds all four polynomials on the auxiliary discs of
+Section II.6.1. The following are outward-rounded upper bounds, except the
+exact derivative ceilings and exact chosen \(k_0\):
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Profile & Disc modulus \(<\) & \(\lVert p_x\rVert_\infty\le\) &
+\(k_0\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+F7 & 264.31 & 6.908556 & 0.023 \\
+A6 & 89.24 & 5.885303 & 0.004 \\
+S7 & 264.31 & 6.908556 & 0.024 \\
+B6 & 90.01 & 5.938225 & 0.014 \\
+B7 & 274.20 & 7.106386 & 0.055 \\
+\end{longtable}
+
+The derivative ceiling is \(10^{-6}\sum_i[2i^2(|b_i|+|w_i|)+|w_i|]\)
+with integer Chebyshev coefficients, by \(|T_i'|\le i^2\) on its own
+argument. Full exact values are in the log. The shift F7 to S7 leaves
+the responses and compensator invariant, raises \(s_0\) by \(1998/10^6\)
+and preserves the strict mean slack.
+
+Consequences of Theorem II.1 and Proposition II.4 are: degree seven is minimal
+in \(\mathcal C_n(3/100,3/100)\), and the degree-seven objective
+supremum there belongs to \([0.024333,0.0301)\). Degree six is minimal
+in \(\mathcal C_n(0,3/100)\) and also at \(m=1/2000,t=3/100\). The B7
+objective is not subject to the former ceiling, because it does not
+belong to that original class. The profiles are explicit feasible
+witnesses, not claimed optimizers.
+
+\subsection{II.6. Nonlinear transfer and optical
+comparison}\label{nonlinear-transfer-and-optical-comparison}
+
+\subsubsection{Theorem II.5 (transfer-admissible
+profiles)}\label{theorem-5-transfer-admissible-profiles}
+
+Use \(\gamma=1/50\) and the precise metric, background mass function,
+cutoffs and parameter relations (II.2)--(II.6), unchanged from Revision 2: \[
+0<\delta\le10^{-10000},\quad
+\sigma=\delta^{1+5/\delta},\quad
+\epsilon=\sigma^{12},\quad \nu=\epsilon^2,\quad \tau=\gamma\epsilon.
+\] Suppose:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Structure and norm.} \(b,w\) are polynomials in \(x\),
+  \(p=b+qw\), and \(f\) is the even compensator of (II.4) and Section II.3.
+  Each of \(b,p,f,w\) has degree at most 14 in \(\mu\) and coefficient
+  norm times \((101/100)^{14}\) less than 300. Also \(-1/5<j<0\).
+\item
+  \textbf{Mean.} \(-1/20<s_0<-3/100\).
+\item
+  \textbf{Background-inclusive margins.} For all \(0\le x\le1\), each
+  \(B_i(x;\gamma)+g_i(x)/d^2\ge3/2000\).
+\item
+  \textbf{Optical hypotheses (for the claims about the excess and photon
+  ring).} \(0<b(0)-p(0)<1/2\), \(0<b(0)<1\),
+  \(\lVert p_x\rVert_\infty<10\) and \(p(0)>\gamma\).
+\end{itemize}
+
+Then the metric satisfies the energy conditions throughout the stated
+radial scale regime; strict DEC and SEC hold in the open layer, and
+non-strict energy conditions hold at its boundaries and in the
+background exterior. The regular horizon, axis and asymptotically flat
+end of Section II.1 are preserved. With the optical hypotheses, positive
+horizon-velocity excess and the strict photon-ring comparison hold for
+all sufficiently small \(\delta\) (depending on the gap
+\(p(0)-\gamma\)). For each of the five fixed profiles in Section II.5 they
+hold for the \textbf{entire stated \(\delta\) range}, with the tabulated
+\(k_0\). The first three profiles satisfy the background-inclusive
+hypothesis because their angular margins are positive and the background
+margins exceed \(3/2000\).
+
+In the rest of the energy argument divide all seven outputs in (II.14) by
+\(\epsilon\); this is a positive common normalization, so the tests are
+unchanged. In this normalization the block matrix is \[
+Z=\begin{pmatrix}
+C&0&0&\sqrt\Delta J\\
+0&\Delta L-C&\sqrt\Delta K&0\\
+0&\sqrt\Delta K&E&0\\
+\sqrt\Delta J&0&0&A
+\end{pmatrix}.
+\] The proof uses the regular curvature identities and geometric
+construction of Sections II.1--II.2. We give all uniform estimates for this
+family below; membership in an angular certificate class alone is not
+asserted to imply nonlinear sufficiency.
+
+\subsubsection{II.6.1 Uniform analytic bounds for the regular
+outputs}\label{uniform-analytic-bounds-for-the-regular-outputs}
+
+First establish uniform response estimates \textbf{before} dividing by
+\(\epsilon\). The independent radial jets are \[
+\mathbf x=(X_0,X_1,X_2,X_3,X_4,Y_0,Y_1).
+\] Set \(b_0=10^{-20}\) and \(B_0=10^{500}\). These constants are
+unrelated to angular coefficients. The six unscaled outputs of
+(II.16)--(II.18) (with subscript ``raw'' when needed) extend holomorphically
+in \((z,\tau,\nu,\mathbf x)\) on a neighbourhood of the closed polydisc
+of radius \(b_0\) for each real latitude, with modulus at most
+\(10^{45}\) uniformly in latitude. We detail the bounds.
+
+For any point on the parameter polydisc, introduce auxiliary complex
+discs \(|\zeta|,|\eta|\le10^{-2}\), replacing \(z,\mu\) by
+\(z+\zeta,\mu+\eta\), and use the radial polynomials \[
+X(\zeta)=\sum_{i=0}^4 X_i\zeta^i/i!,\qquad Y(\zeta)=Y_0+\zeta Y_1 .
+\] At the auxiliary centre their derivatives give the required radial
+jets; the flat cutoffs themselves need no analytic continuation. Each of
+\(b,p,f,w\) is bounded by 300 on these discs: \(|\mu+\eta|\le1.01\) and
+the sum-of-coefficients norm times \(1.01^{14}\) is less than 300. The
+values of \(X,Y,X''\) are below \(2b_0\) in modulus.
+
+Let \(\mu_*\) be the real centre. From (II.3), \begin{align*}
+|r-1|&<0.011, &|a^2-1|&<10^{-19}, & |q|&<1.03,\\
+|2r+1|&>2,& |m-1|&<10^{-18},& |\Delta|&<0.001,\\
+|R-2|&<0.024,& |\Sigma-(1+\mu_*^2)|&<0.05,& |D-4|&<0.11 .
+\end{align*} For example \(|r^2-1|<0.023\), \(|\mu^2-\mu_*^2|\le0.0201\)
+on the auxiliary discs, and \(|D-4|\le |R-2||R+2|+|a^2\Delta q|\). The
+root near \(a=1\) is analytic, \(|R^2/D|<2\), and principal logarithms
+of \(\Sigma,D\) have modulus below 4 because their arguments are in the
+open right half-plane, with modulus between \(1/5\) and 5.
+
+Separate the singular angular logarithm by \[
+P_r=\tfrac12(\log D-\log\Sigma)+pX,\quad
+\mathcal E=\frac{D}{\Sigma}e^{(p-b)X-f\Delta X''},\quad
+\mathcal H=\frac{a^2(\Delta-2R+a^2q)}{D}.
+\] Thus \(P=\log(\sin\theta)+P_r\) and
+\(e^{P-U}=\sin\theta\,\mathcal E\). The exponentials in \(Q,\mathcal E\)
+are less than 2 in modulus; their exponents are bounded by
+\(2b_0(600+300)<1/2\). Hence \(|W_s|<1\) and each of
+\(B,U,P_r,W,Q,\mathcal E,\mathcal H,\Sigma,D,\Delta\) has modulus below
+10, as does \(k_*=2a^2\mu\mathcal E W_s/D\). All are holomorphic on the
+auxiliary discs. Cauchy's inequality bounds derivatives through total
+order two (including the angular polynomials) at the centre by
+\(2\cdot300\cdot100^2<10^7\).
+
+Return to the real angular centre, with \(t_p=\sin\theta\). The identity
+\(\Sigma^2/D=1+q\mathcal H\) yields the exact groupings \[
+B'-P'=qG_*,\quad G_*=D'\mathcal H/(2\Sigma^2)-wX_1,
+\quad H_1=t_p h_*,\quad h_*=a^2\mu/D-f_\mu X_2,
+\] \[
+F_*=q k_*,\qquad F_1=t_p Q\mathcal E W'.
+\] On regular functions, \(\partial_\theta=-t_p\partial_\mu\),
+\(\partial_\theta^2=q\partial_\mu^2-\mu\partial_\mu\),
+\(\cot\theta\partial_\theta=-\mu\partial_\mu\). In (II.16) the polar
+logarithm combines as \[
+P_{\theta\theta}+P_\theta^2
+=-1-2\mu(P_r)_\mu+(P_r)_{\theta\theta}+(P_r)_\theta^2 .
+\] For \(K\) group
+\(B'(S_0)_\theta-P'P_\theta=B'U_\theta+(B'-P')P_\theta\). Also \[
+(H_1)_\theta=\mu h_*-q(h_*)_\mu,\quad
+(F_*)_\theta=t_p(2\mu k_*-q(k_*)_\mu),
+\] \[
+\cot\theta\,(H_1,F_*,B'-P')=(\mu h_*,\mu t_p k_*,\mu t_p G_*).
+\] All remaining combinations with \(P_\theta=\cot\theta+(P_r)_\theta\)
+contain a regular polar derivative or one of these factors; in
+\(r_{33}\) group \(P_{\theta\theta}+P_\theta^2\), and in \(r_{22}\)
+group \(-(S_0)_{\theta\theta}-P_\theta^2\). Thus every angular formula
+extends to \(t_p=0\). No inverse powers of \(\Delta\) or its square root
+remain in the regular outputs.
+
+For a quantitative majorant, the displayed formulas give \(|G_*|<10^8\),
+\(|h_*|+|(h_*)_\mu|<10^8\), \(|k_*|+|(k_*)_\mu|<10^8\). Regular first,
+second and mixed derivatives used in (II.16)--(II.17) are below \(10^8\);
+directly \[
+F_1'=t_p(Q'\mathcal E W'+Q\mathcal E'W'+Q\mathcal E W'')
+\] has its three terms bounded by \(10^{15}\), \(2\cdot10^{14}\),
+\(2\cdot10^8\). Thus \(F_1,F_1',F_*,(F_*)_\theta,H_1,(H_1)_\theta\) are
+below \(10^{16}\). For clarity, expanding \(N\) gives eight radial
+summands of \(r_{00}\); each diagonal Ricci expression then has at most
+twenty terms after grouping the polar logarithm. In the null and flux
+expressions expand \(M',S_0'\) as sums and substitute the polar
+groupings above; there are fewer than 100 terms in each expression. The
+terms are products of at most two field or derivative factors bounded by
+\(10^{17}\), with scalar prefactors bounded by \(10^4\) (which absorb
+\(Q,Q^2,\Delta\) and numerical factors). The regular Ricci entries and
+quotients \(r_{00},r_{22},r_{33},L_0,J_0,K\) are bounded by
+\(M_*=10^{40}\). With \(|v_0|<2\), \(|v^2|<1\), \(|(1-v^2)^{-1}|<2\),
+(II.18) gives \(|C_0|\le2M_*\), \(|\Lambda|\le24M_*\), \(|J|\le12M_*\) and
+\(\max(|C|,|E|,|A|,|L|)\le28M_*\). These bounds imply the claimed
+\(10^{45}\) uniformly. The proof uses only the norm/structure bounds,
+not favorable angular response signs.
+
+For the Cauchy step use the much looser bound \(10^{200}\). On the half
+polydisc all first and second parameter derivatives are bounded by
+\(2\cdot10^{200}(2/b_0)^2<B_0\). The coefficient of \(z^k\) in any first
+input response at \(\tau=\nu=\mathbf x=0\) is bounded by
+\(10^{200}b_0^{-k-1}\). A response tail beginning at \(m\le4\) for
+\(|z|\le3\delta\) is bounded by \[
+\sum_{k\ge m}10^{200}b_0^{-k-1}|z|^k
+\le2\cdot10^{200}b_0^{-m-1}|z|^m\le B_0|z|^m .
+\] Subtract the stated constant first for a constant plus \(O(z)\)
+entry. This proves uniform response estimates for the table in Section
+2.3, including limits at the poles. The analytic bounds are mathematical
+estimates; the exact finite checker does not certify holomorphy or the
+complete spacetime construction.
+
+\subsubsection{II.6.2 Radial derivatives and nonlinear error in the three
+regions}\label{radial-derivatives-and-nonlinear-error-in-the-three-regions}
+
+Put \(Z_c=-g_r'(u)\). For \(y=3/(3-u)\), \(0\le u<3\),
+\(Z_c=y^2e^{1-y}/3\) and \(g_r/Z_c=3/y^2\). The maximum \(4/(3e)<1\) is
+at \(y=2\), and the minimum over \(0\le u\le2\) is \(1/3\) (compare
+\(y=1,3\)). The scaled \(Y\) inputs are
+\((Y_0,Y_1)/\epsilon=(-\delta^2g_r,\delta Z_c)\).
+
+For \(0\le z\le\delta\), write \(w_r=z+\sigma\le2\delta\). As \(\chi=1\)
+there, \[
+\ell''=\delta(1+\delta)\ell/w_r^2,\quad |\ell^{(i)}|\le24\delta\ell/w_r^i\quad(1\le i\le4).
+\] For \(\delta\le z\le2\delta\) the uncut factor is at most
+\((\sigma/\delta)^\delta=\delta^5\). Its derivatives are bounded by
+\(24\delta^{5-i}\) for \(0\le i\le4\). To control the cutoff, write
+\(\psi_0^{(n)}(v)=e^{-y}P_n(y)\) with \(y=1/v\), \(0<v\le1\), \(P_0=1\),
+\(P_{n+1}=y^2(P_n-P_n')\). The coefficient sums for \(n=0,\dots,4\) are
+\(1,1,3,13,73\); as degrees are at most 8 and \(y^k e^{-y}\le k!\),
+these derivatives are below \(10^7\). The cutoff denominator on
+\(1\le u\le2\) is at least \(e^{-2}>1/10\), with derivatives through
+order four bounded by \(2\cdot10^7\). Differentiating its product with
+\(\chi\) gives, for \(A_n=\max_{i\le n}\|\chi^{(i)}\|_\infty\), \[
+A_0=1,\quad A_n\le10[10^7+(2^n-1)2\cdot10^7 A_{n-1}]\le10^{10}A_{n-1}\quad(1\le n\le4).
+\] Thus \(A_4\le10^{40}\) and the product rule gives
+\(|\ell^{(i)}|\le10^{43}\delta^{5-i}\) in the transition. Beyond it all
+\(X_i\) vanish.
+
+The scaled undeformed output from (II.10) is \begin{equation}
+ C_s=\frac{18\gamma r^2}{(2r+1)^2\Sigma},\qquad
+ E_s=A_s=C_s\frac{2r-a^2\mu^2/r^2}{2r+1}. \tag{II.22}
+\end{equation}
+
+Put \(N_0=10^{1000}\), \(V=(C,E,A)\) in the maximum norm,
+\(F_m=|J|+|K|\). Keep the unscaled exact background when Taylor
+expanding in the seven deformation parameters. The radial jet size
+satisfies
+\(|X_i|,|Y_i|,|\tau|,|\nu|\le M=10^{66}\epsilon\sigma^{-4}=10^{66}\sigma^8\),
+by the inner derivative bound (\(w_r\ge\sigma\)), the transition
+derivative bound and \(\sigma<\delta<1\). The segment of inputs used
+here lies in the half polydisc. For each regular output the integrated
+gradient difference costs at most \[
+7B_0M^2\int_0^1(2+7t)\,dt<100 B_0M^2 .
+\] After division by \(\epsilon\), the error per scaled output is
+\begin{equation}
+100B_0 M^2/\epsilon=10^{634}\sigma^4\le\delta^2. \tag{II.23}
+\end{equation} No remainder is divided by \(\Delta\).
+
+In the inner region \(0\le z\le\delta\), set \(w_r=z+\sigma\le2\delta\).
+Then \(\ell''=\delta(1+\delta)\ell/w_r^2\) and
+\(|\ell^{(i)}|\le24\delta\ell/w_r^i\) for \(1\le i\le4\). The response
+table, \(z\le w_r\) and the preceding remainder give \begin{align}
+\|V-V_s-\ell(c,e,h)\|&\le N_0\delta,\notag\\
+|L+s_0\ell''-(2/d)\delta Z_c|&\le N_0(\ell+\delta\ell/w_r+\delta^2),\notag\\
+F_m&\le N_0(\ell+\delta\ell/w_r+\delta). \tag{II.24}
+\end{align} In the first row of the response table,
+\(z^i|\ell^{(i)}|\le24\delta\ell\) for differentiated columns, and the
+\(O(z)\) error in the \(X_0\) term costs \(B_0\delta\ell\). For the two
+fluxes the differentiated powers are \(i-1\), so cost at most
+\(24B_0\delta\ell/w_r\). For the second bound use the \(z^2\) order in
+\(L_{X_3}\), the \(z^4\) order in \(L_{X_4}\) and \(O(z)\) in the error
+of the \(X_2\) coefficient: \(B_0z\ell''\le2B_0\delta\ell/w_r\),
+contributions of \(X_1,X_3\) cost at most \(24B_0\delta\ell/w_r\), and
+\(X_4\) costs at most \(24B_0\delta\ell\). The \(Y_0\) and residual
+\(Y_1\) terms in \(L\) cost \(B_0\delta^2\) each. All these constants,
+the residual in (II.23), and the sum over the two fluxes fit in \(N_0\).
+Since \(\ell\le4\delta\ell''\) and \(\delta\ell/w_r\le2\delta\ell''\),
+the error in \(L\) costs at most \(7N_0\delta(\ell''+\delta)\). Squaring
+the flux estimate and using \((\delta\ell/w_r)^2\le\delta\ell''\),
+\(\ell^2\le4\delta\ell''\), gives \begin{equation}
+(\ell''+\delta)/50\le L\le4(\ell''+\delta),
+\quad F_m^2\le15N_0^2\delta(\ell''+\delta). \tag{II.25}
+\end{equation} Also \(\Delta L\le24\delta\), using \(\Delta\le2w_r^2\).
+Only the mean bounds, not the pointwise angular signs, are used in this
+part.
+
+In the first cutoff \(\delta\le z\le2\delta\),
+\((\sigma/\delta)^\delta=\delta^5\) and the flat-cutoff derivative
+estimate just proved yields \(|\ell^{(i)}|\le10^{43}\delta^{5-i}\). Each
+\(z^k\ell^{(i)}\) then costs at most \(2^k10^{43}\delta^{5-i+k}\). The
+smallest differentiated-column powers of \(\delta\) for \(V,L,F_m\) are
+respectively 5, 3, 4; the residual \(Y_1\) terms in \(V,L\) have one
+power of \(z\). Together with the table and the nonlinear error the
+estimates are \begin{equation}
+\|V-V_s\|\le N_0\delta,\quad
+|L-(2/d)\delta Z_c|\le N_0\delta^2,\quad F_m\le N_0\delta. \tag{II.26}
+\end{equation} In the final cutoff \(2\delta\le z<3\delta\), \(X_i=0\),
+\(|Y_0|/\epsilon\le3\delta^2Z_c\) and \(|Y_1|/\epsilon=\delta Z_c\).
+Integrating partial derivatives on the segment from the exact background
+gives \begin{equation}
+\begin{gathered}
+\|V-V_s\|\le N_0\delta Z_c,\quad |L-(2/d)\delta Z_c|\le N_0\delta^2Z_c,\\
+F_m\le N_0\delta Z_c .
+\end{gathered}\tag{II.27}
+\end{equation} Here the error is relative to \(Z_c\): for example
+\(|(L_{\rm raw})_{Y_1}-2/d|\le10B_0\delta\) and
+\(|(L_{\rm raw})_{Y_0}|\le B_0\) give the scaled error at most
+\(13 B_0\delta^2Z_c\). An absolute residual independent of \(Z_c\) would
+not suffice near \(3\delta\). The deformation is flat and all deviations
+vanish there.
+
+\subsubsection{II.6.3 Background-inclusive
+closure}\label{background-inclusive-closure}
+
+The limiting horizon background margins are \(B_i\) of Section II.4. In
+\(0\le z\le3\delta\) all five actual background combinations differ from
+these by at most \(100\delta\). For an explicit coarse estimate use (II.22)
+with \(r\in[1,2]\), \(a^2\in[0,1]\) and \(|a^2-1|\le\delta\):
+\(C_s\le0.16\), \(|\partial_r C_s|<1.3\),
+\(|\partial_{a^2} C_s|\le0.16\), and the transverse ratio has
+\(|\partial_r|<3\), \(|\partial_{a^2}|\le1/3\) and magnitude at most
+one. For instance \(C_s=[18\gamma/(2r+1)^2](r^2/\Sigma)\),
+\(|(r^2/\Sigma)_r|\le4\) and \(|(r^2/\Sigma)_{a^2}|\le1\); the
+transverse ratio's derivatives follow by the quotient rule. Every
+margin's derivative is therefore bounded by 4 in \(r\) and by 1 in
+\(a^2\), more than sufficient for the stated error. Also
+\(\min_i B_i\ge 2\gamma/3>3/2000\).
+
+Since \(0\le\ell\le1\), the leading combined margin in the inner region
+obeys \[
+B_i+\ell\,g_i/d^2\ge\min\{B_i,B_i+g_i/d^2\}
+\ge 3/2000.
+\] The other regions have only the undeformed leading part. By the three
+error estimates, each actual scaled margin is at least
+\(3/2000-(2N_0+100)\delta>10^{-3}\). In particular \begin{equation}
+\min(C-E,C+E,C-A,C+A,E+A)>10^{-3}.\tag{II.28}
+\end{equation} This replaces the use of (II.21) in the earlier proof.
+Nonnegative response margins are sufficient but \textbf{not necessary}.
+
+For \(0<z<3\delta\), \(L>0\) and, writing \(S=\Delta L\), the estimates
+give \begin{equation}
+0<S\le30\delta,\qquad\frac{\Delta(J^2+K^2)}{S}\le1000N_0^2\delta<10^{-12}.\tag{II.29}
+\end{equation} In the first cutoff \(\delta/50\le L\le4\delta\), and in
+the final cutoff \(\delta Z_c/2\le L\le4\delta Z_c\); both have
+\(\Delta\le10\delta^2\). Indeed the three bounds on \(F_m^2/L\) are
+respectively \(750N_0^2\delta\), \(50N_0^2\delta\), and
+\(2N_0^2\delta Z_c\). The sufficient cone bound in Theorem II.6 below
+applies with \(m=10^{-3}\), \(F=\sqrt\Delta J\),
+\(K_{\rm block}=\sqrt\Delta K\). It produces strict DEC and SEC and the
+Type I rest frame without a second explicit boost.
+
+At \(z\ge3\delta\) the original background applies. Take limits on the
+axis and horizon in \textbf{regular} frames, not in the singular
+once-boosted exterior frame. In the ingoing chart (II.7), pole matching
+gives smooth Cartesian polar coordinates at \(q=0\). The regular horizon
+frame of Section II.2.1 has \(l=2R_H e^{-B}k\) there, a positive future
+multiple of the generator; \(g(l,n)=-1\) fixes the future orientation of
+\(n\). At \(z=0\) the scaled null-frame tensor has \(ln\) entry \(C\),
+\(nn\) entry \(L/4\), \(n\)--transverse entries \(u=(-K,J)/2\), and
+transverse diagonal \((E,A)\); the other independent entries vanish.
+Write \((d_2,d_3)=(E,A)\). The null rotation fixing \(l\) sends \(n\) to
+\(n+y_i\hat e_i+|y|^2l/2\) and \(\hat e_i\) to \(\hat e_i+y_i l\).
+Taking \(y_i=-u_i/(C+d_i)\) eliminates the mixed entries. The remaining
+\(nn\) entry is \[
+\frac14\left[L-\frac{K^2}{C+E}-\frac{J^2}{C+A}\right]>0
+\] at the horizon by the same positive radial and flux bounds, continued
+there using regular outputs. Thus the horizon has the baseline Type II
+classification, and the non-strict conditions extend by smoothness and
+closedness. No strict dominance on the horizon or in the exterior
+background is asserted. The metric extension, positive surface gravity
+and causal escape argument of Sections II.1.2--II.1.3 use the same even
+profile, pole identities, normalization and flat radial cutoffs. The
+horizon is the boundary of the causal past of that asymptotically flat
+end in the specified ingoing extension; no global interior or dynamical
+formation claim is made.
+
+\subsubsection{II.6.4 Horizon excess and the fastest equatorial light
+ring}\label{horizon-excess-and-the-fastest-equatorial-light-ring}
+
+From Section II.1.4 the equator maximizes the horizon radius. Fix any
+profile with the stated optical hypotheses. Choose \(\lambda_0<1\)
+sufficiently close to one that \(a_0=\lambda_0p(0)>\gamma\), and choose
+\(0<k_0<a_0-\gamma\). By \(e^v\ge1+v\), \[
+a^2 e^{2a_0\epsilon}-(1+k_0\epsilon)^2
+\ge \epsilon[2(a_0-\gamma-k_0)
+ -(1+4\gamma a_0+k_0^2)\epsilon-2a_0\epsilon^2]>0
+\] for sufficiently small \(\epsilon\). For the five listed profiles use
+\(\lambda_0=999/1000\) and the respective \(k_0\) in Section II.5; exact
+rational arithmetic verifies that each bracket is positive even at
+\(\epsilon=10^{-4}\), hence throughout the range (II.2). For B7 this gives
+\(v_H>1+0.055\epsilon\).
+
+In the unscaled geometry, let \(N_{\rm ph}=e^U\sqrt\Delta\),
+\(v_{\rm ph}=We^P\) and let \(L_{\rm ph}=2\pi e^P\) on the equatorial
+ring. These are the lapse, rotation product and circumference relevant
+to {[}2, Eqs. 15--19{]}. In version 2 (18 December 2026), Peng and Liu report
+that the density-only conjecture in Eq. (19) fails outside the proved
+special classes, citing examples by Newton and Peng in preparation,
+and identifies the standard-energy-condition version as open. Here the
+effective stress obeys all four standard energy conditions at and
+outside the horizon. The circular null rates \(\Omega_\pm=W\pm e^{U-P}\sqrt\Delta\)
+have \(|\Omega_-|\le\Omega_+\) because \(W>0\). The prograde rate
+\(\Omega_+\) tends to zero at infinity, equals \(\Omega_H\) in the
+horizon limit, and initially rises by a strictly positive multiple of
+\(\sqrt z\) because \(\nu>0\); the smooth \(W\) contribution changes by
+\(O(z)\). It attains a maximum at some \(z_*>0\). Fixing
+\(\Omega=\Omega_+(z_*)\) and \(\xi_*=\partial_t+\Omega\partial_\phi\),
+differentiation of the circular null equation at the maximum gives
+\(\partial_z g(\xi_*,\xi_*)=0\). The polar derivative vanishes by
+reflection symmetry. The norm is constant along the orbit, and the
+Killing acceleration is \(-\nabla[g(\xi_*,\xi_*)]/2=0\). Thus every such
+maximizer is a circular null geodesic and has shortest circular null
+coordinate period among the equatorial candidates.
+
+At the equator, \(f(0)=0\) and \(\beta=b(0)-p(0)\in(0,1/2)\). Factoring
+\(D=(R-a\sqrt\Delta)(R+a\sqrt\Delta)\) gives \begin{align}
+\Omega_+&=\Omega_s+\frac{r^2\sqrt\Delta}{D}(e^{\beta X}-1)-jzX/2,\notag\\
+\Omega_s&=\frac{a+\sqrt\Delta}{R+a\sqrt\Delta},\notag\\
+\Omega_s-\frac1{r+1}&=
+\frac{(r+1-a)(\sqrt\Delta-z)-(1-a)^2}{(r+1)(R+a\sqrt\Delta)} . \tag{II.33}
+\end{align} By (II.3), \(\sqrt\Delta\le z+\epsilon\sqrt z\). Thus the last
+difference is at most \(\epsilon\sqrt z/r^2\). For \(z\ge1\), the
+deformation vanishes and \(\Omega_+\le1/3+\epsilon<\Omega_H\). For
+\(0\le z\le1\), \(D\ge r^4\), \(0\le e^{\beta X}-1\le\epsilon\), and
+\(|j|/2<1/10\). Hence \begin{equation}
+\Omega_+\le\frac1{r+1}+4\epsilon\sqrt z,\qquad
+\Omega_H=\tfrac12-\frac{(1-a)^2}{2R_H}\ge\tfrac12-\epsilon^2 . \tag{II.34}
+\end{equation} Since at the maximum \(\Omega_+\ge\Omega_H\) and
+\(1/2-1/(r+1)\ge z/6\) on \([0,1]\), we have
+\(z_*\le6\epsilon^2+24\epsilon\sqrt{z_*}\), hence
+\(z_*\le625\epsilon^2<\delta\). Convexity of \((1+v)^{-\delta}\) gives
+\(X(z_*)\ge\epsilon(1-\delta z_*/\sigma)>0.999\epsilon\) and
+\(X(z_*)/\epsilon\to1\). The expression \(D/r^2=r^2+a^2+2a^2m/r\) at the
+equator increases for \(r\ge1\) since \(m'>0\) and \(a^2m<1\). It starts
+at \(R_H^2\). Therefore, for each listed profile, on every maximizing
+ring, \begin{equation}
+\Omega_+ e^P\ge a e^{0.999\epsilon p(0)}>1+k_0\epsilon,
+\qquad \frac{T_{\min}}{L_{\rm ph}}=\frac1{\Omega_+ e^P}<1. \tag{II.35}
+\end{equation} For general fixed profiles the same argument uses
+\(X(z_*)/\epsilon>\lambda_0\) for sufficiently small \(\delta\).
+
+On the ring \(e^U=r e^{b(0)X}/\sqrt D<2\), so
+\(N_{\rm ph}\le2(z_*+\epsilon\sqrt{z_*})\le1300\epsilon^2\). For every
+listed profile, \(2600\epsilon^2<k_0\epsilon\) at scales (II.2); for
+generic profiles reduce \(\delta\) if needed. Hence
+\(v_{\rm ph}=\Omega_+e^P-N_{\rm ph}>1\) and
+\((1-v_{\rm ph})^2-N_{\rm ph}^2>0\). The maximizing orbit lies within
+the Type I layer, so the timelike matter rest frame has positive energy
+density. This supplies a counterexample to the standard-energy-condition
+extension discussed after {[}2, Eq. 19{]}. The exact geometric criterion
+in {[}2, Eq. 18{]} is consistent with the violation: its condition
+\(v_{\rm ph}\le1\) fails. We use a matter rest
+frame, not a photon rest frame, and do not contradict the special metric
+classes for which {[}2{]} proves a bound. This completes the transfer
+theorem. \(\square\)
+
+\subsection{II.7. A sharp uniform tensor-cone
+bound}\label{a-sharp-uniform-tensor-cone-bound}
+
+\subsubsection{Theorem II.6 (block-cone
+lemma)}\label{theorem-6-block-cone-lemma}
+
+In a future-oriented orthonormal frame with
+\(\eta=\operatorname{diag}(-1,1,1,1)\) let \[
+Z=\begin{pmatrix}C&0&0&F\\0&S-C&K&0\\0&K&E&0\\F&0&0&A\end{pmatrix}.
+\] Assume \(m>0\), \[
+C-E\ge m,\quad C-A\ge m,\quad E+A\ge m,\quad
+0<S\le m/2,\quad F^2+K^2<S(2m-S).
+\] Then \(Z\) is Type I, with an eigenframe in which \(\rho>a_*>|p_i|\)
+for some \(a_*>0\). Its energy current is future timelike on every
+nonzero future causal input, and its trace reversal is strictly positive
+on every nonzero causal input. Thus strict DEC, WEC, NEC and SEC hold
+(including the indicated null inequalities). Moreover
+\(\rho+\sum_i p_i>m/2\). The flux threshold is sharp as a
+\textbf{uniform strict sufficient} bound under the other hypotheses.
+
+\textbf{Proof.} The three margins imply \(C+E,C+A\ge2m\) and
+\(C\ge3m/2\). Put \(h_*=2m-S\) and choose \[
+F^2/h_*<y<S-K^2/h_*.
+\] This interval is nonempty and \(0<y<S\). Set \(a_*=C-y>m\). The two
+blocks of \(P_+=Z+a_*\eta\), in orders \((0,3)\) and \((1,2)\), are \[
+\begin{pmatrix}y&F\\F&C+A-y\end{pmatrix},\qquad
+\begin{pmatrix}S-y&K\\K&C+E-y\end{pmatrix}.
+\] The bottom diagonals exceed \(h_*\), so their determinants are
+positive and \(P_+\succ0\). The real symmetric matrix
+\(P_+^{-1/2}\eta P_+^{-1/2}\) has one negative and three positive
+eigenvalues. Orthogonally diagonalize it and normalize the four
+eigenvectors using the absolute eigenvalues. This gives a
+Lorentz-orthonormal simultaneous congruence diagonalization of \(P_+\)
+and \(\eta\), hence of \(Z\). Choose the timelike column
+future-directed. Positivity of \(P_+\) gives \(\rho>a_*\) and
+\(p_i>-a_*\).
+
+The \((0,3)\) block of \(Z-a_*\eta\) has diagonal entries \(2C-y>0\) and
+\(A-C+y<0\), so inertia \((1,1)\). The \((1,2)\) block has both diagonal
+entries negative, namely \(S-2C+y<-2m\) and \(E-C+y<-m/2\). Their
+product exceeds \(m^2>K^2\) since \(S(2m-S)\le3m^2/4\). Thus that block
+is negative definite. Sylvester's inertia law in the same eigenframe
+gives \(p_i<a_*\). In this future-oriented frame the current
+\(-\eta Z X\) has positive time component and strictly negative Lorentz
+norm for every nonzero future causal \(X\), proving strict DEC. Strict
+WEC and NEC follow.
+
+The trace-reversal identity is \[
+Z-\tfrac12\mathop{\mathrm{tr}}(\eta Z)\eta
+=(Z+a_*\eta)-\bigl((S+E+A)/2-y\bigr)\eta .
+\] The coefficient of \(-\eta\) is positive since \(y<S\le m/2\) and
+\(E+A\ge m\). The positive definite first term then gives strict SEC for
+causal \(X\). Also \[
+\rho+\textstyle\sum_i p_i
+=2\rho+S-2C+E+A
+>S-2y+E+A>E+A-S\ge m/2.
+\] This is a bound on the trace combination, not a uniform lower bound
+on individual \(\rho+p_i\). \(\square\)
+
+\textbf{Sharpness.} Take any \(C\ge3m/2\), with \(E=C-m\), \(A=2m-C\),
+\(K=0\), and \(F=\sqrt{S(2m-S)}\). Every margin holds. The mixed tensor
+\(\eta Z\) has eigenvalue \(S-C\) on the timelike vector
+\((F,0,0,-S)^T\), of squared Lorentz norm \(2S(S-m)<0\). The radial
+eigenvalue is also \(S-C\), hence \(\rho+p_1=0\) in a rest frame. Strict
+NEC fails at equality, so no universally larger strict sufficient
+allowance is possible. The threshold is not necessary for every
+individual tensor: \(m=1,C=10,E=A=9,S=1/2,K=0,F=1\) exceeds it but the
+same pencil argument with \(y=1/4\) proves strict conditions.
+
+The earlier supplement's weaker cone lemma allowed \(S\le m/4\) and flux
+square at most \(mS/32\). The new ratio of thresholds is
+\(32(2-S/m)\ge48\) on \(0<S\le m/2\) (at least 56 on the common old
+range). This is a local algebraic improvement, not a claim of an
+automatically enlarged radial scale or a boost-invariant scalar
+threshold for arbitrary tensor structures.
+
+\subsection{How the two local stress tests are related}
+For $d>0$ the normalized stress of Part I, Section 5 is exactly of the algebraic shape used by Theorem II.6 if its radial-null sum is denoted $S_{\rm rad}=dL$ and its mixed fluxes are denoted $F=\sqrt{dq}\,J$ and $K_{\rm block}=\sqrt{dq}\,K$. This is simply a relabeling of the two blocks. It does not identify the two metric families or their curvature coefficients. In particular, the strong-energy sum $S=E+A+dL$ in Part I, Section 6 equals $E+A+S_{\rm rad}$; it is not the variable $S$ in Theorem II.6.
+
+Theorem II.6 gives a sharp \emph{uniform sufficient} flux threshold if $C-E,C-A,E+A\ge m$ and $0<S_{\rm rad}\le m/2$. The determinant test of Part I retains its point-dependent diagonals and treats the region between roots using exchanged causal roles. We do not infer that the hypotheses of Theorem II.6 hold on the entire Part I domain, substitute its sufficient test for the verified interval conditions, or extend either parameter range. The horizon classification in both constructions is handled separately in regular null frames. The exact and Lean verifications in Part II concern only the stated algebraic inputs and consequences.
+
+\subsection{II.8. Interpretation, research record and verification
+scope}\label{interpretation-research-record-and-verification-scope}
+
+The strengthened results separate three distinct mathematical
+statements: an exact linear certificate class, a background-inclusive
+necessary condition in the fixed-profile small-scale limit, and a
+sufficient nonlinear transfer with explicit geometric hypotheses. The
+strongest new constructive coefficient is \(0.055652\), about 3.15 times
+the baseline coefficient \(0.01768\). It multiplies the same
+extraordinarily small \(\epsilon\). The construction is an
+effective-stress metric counterexample with \(T_{ab}=G_{ab}/(8\pi)\),
+conserved by Bianchi; it neither supplies a matter Lagrangian nor
+establishes stability, formation, observable superluminal local motion,
+or a global interior.
+
+Classical Lorentz-cone-preserving operator and causal-tensor theory
+provides context {[}7,8{]}. We claim the explicit block threshold, its
+sharpness in this class, and the exact angular certificates, not
+priority for the general cone-algebra method. Arithmetic tensor geometry
+is not invoked as a theorem: preservation of a time-oriented Lorentz
+cone is additional structure beyond invertible tensor transformations.
+An independent historical-priority search has not been completed. The literature references below provide background; Peng and Liu's revised
+conjecture statement has been checked against version 2. No independent
+priority claim follows.
+
+\textbf{Research record.} At the author's request, ChatGPT developed
+the original construction, wrote Revisions 1 and 2 and generated and ran
+their checks. The 30 December frozen supplement developed with ChatGPT
+contained F7, the degree-six and degree-seven sufficient-class duals,
+and a weaker cone lemma. Claude proposed the sharper cone lemma, the A6
+witness, the background-inclusive obstruction and B6/B7 profiles. Gemini
+proposed the S7 constant shift. ChatGPT produced the initial zero-margin
+degree-five dual and consolidated the exact checker and proofs. Gemini
+and Grok reported clean-room angular reconstruction and byte-exact
+replication of the preceding checker. Claude reported re-deriving the
+full nonlinear geometric identities, arbitrary-data order table,
+background stresses and polydisc bounds, and supplied its scripts and
+logs. Grok reported independently re-deriving the coordinate curvature
+and order table, correcting its earlier off-scale numerical diagnostic.
+Gemini did not independently complete the general nonextremal (II.12)--(II.18)
+passage. Claude had prior participation and inspected stage-two text
+before freezing its verdict; the curvature code was separate from the
+angular checker. These are AI-assisted mathematical reviews, not
+independent human peer review. The subsequent partial formalization
+is distinguished in Section II.8.2.
+
+The unified standard-library verifier prints all five duals, five
+profile certificates, exact Bernstein minima, mean, coefficient norms,
+optical cubics and cone boundary witnesses; it passed identical normal
+and optimized-Python runs. Explicit exceptions replace removable
+assertions. Negative controls include an actual off-node violation, a
+tightened margin with an exact countervalue, and a wrong-objective
+mutation. The finite checker does not establish the Einstein tensor,
+curvature holomorphy or causal-boundary argument.
+
+For this consolidation ChatGPT also inspected and directly reran
+Claude's two symbolic programs s1\_curvature.py and s2\_response.py with
+SymPy 1.14.0; both exited successfully, reproducing the general
+curvature, pole regrouping, background and response-order checks. These
+are reproductions of Claude's programs, not new independent
+implementations. The private reviewer archive contains Claude's original
+scripts and logs, including rigorous ball computations (not rerun here
+in full). The proposed larger upper scale \(\delta\le2\times10^{-7}\)
+for earlier profiles or \(5\times10^{-8}\) for B6/B7 is \textbf{not
+adopted} in the theorem. It would need a separate audit of the interval
+enclosures and parameter-uniform inequalities. The original conservative
+hierarchy is retained. Finite-scale experiments, including modified
+off-scale jets, are diagnostics only. The theorem-scale result is
+analytic, not a direct floating-point evaluation. The original seven
+verification programs were printed as source listings in Revision 2. We
+have recovered them by concatenating their marked source blocks without
+altering the mathematical routines. The reproduction record below
+specifies what was executed. The global causal-boundary argument remains
+a written analytic proof, not a machine-checked theorem.
+
+Part II includes the metric, regular extension, curvature, response
+and analytic estimates in the main text. The unchanged Revision 2 PDF is
+retained for comparison and verification provenance. The new checker is
+self-contained for the finite algebra; it intentionally reuses the
+response formulas and nodes. The preserved prior reports and original
+scripts provide an independent-recomputation trail to the extent
+described above. The review reports are retained privately and are not part of the
+reproducibility archive.
+
+\subsubsection{II.8.1 Part II reproduction
+record}\label{revision-3-reproduction-record}
+
+The baseline, frozen supplement and supplied audit records are retained
+in the review archive. On Python 3.12.16 and SymPy 1.14.0 the following
+checks were executed for this revision:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Verification
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result and scope
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Revision 2 angular.py & Exact Bernstein and compensator checks for the
+original profile passed. \\
+curvature.py & All sixteen Ricci entries agreed on 231 determining
+jets. \\
+coordinate\_check.py & Twelve background and sixteen nonlinear local
+fixtures agreed. \\
+constants\_check.py & Original scalar constants and cutoff majorants
+passed, conditional on analytic identities. \\
+background\_check.py & All eleven original analytic background
+identities passed. \\
+symbolic\_check.py & Seven original response columns passed identically
+over a rational function field. \\
+series\_check.py & Full 801-latitude run passed. This shares the
+response routine with symbolic\_check.py. \\
+verify\_exact.py & Five new profiles and five dual certificates; exact
+outputs identical in normal and optimized Python and to the frozen
+log. \\
+verify\_transfer\_constants.py & Exact rational scalar bounds for the
+new transfer and headline coefficient passed. \\
+s1\_curvature.py, s2\_response.py & Both supplied independent symbolic
+programs passed; outputs byte-identical to their frozen reproduction
+logs. \\
+\end{longtable}
+
+The \textbf{written reasoning} is the proof of the geometric, cutoff,
+limit and causal assertions. The algebraic programs establish specific
+finite identities or certificates; finite coordinate fixtures are
+diagnostics, not a proof of uniform admissibility. None of these programs is a formal proof of the whole paper. The
+separate Lean project is described below. The independent
+ball-arithmetic computations at less conservative scales have not been
+rerun and are not used to extend (II.2). The integrated Version 4 retains the Version 3 results separately in Part I. This is an editorial integration and partial mathematical formalization, not an independent human referee verdict. Independent human review remains to be arranged. The reproducibility
+archive and Lean companion accompany this revision.
+
+\subsubsection{II.8.2 Lean 4 formal verification (partial)}
+
+This formalization concerns the Part II refinement of Version 2, not the distinct published Version 3 metric and interval proof in Part I. On 31 December 2026, ChatGPT developed
+and successfully ran a companion
+formalization using Lean 4.19.0, Lake 5.0.0 and mathlib v4.19.0 (commit pinned in the archive manifest). The full project
+compiled. An explicit dependency audit of 240 public theorems found
+only the standard Lean axioms \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}; there are no unproved placeholders in the
+accepted sources.
+
+The verified results include the five finite dual implications, the five
+explicit angular profiles with all 25 strict margin inequalities on the
+closed unit interval, actual real polynomial differentiation and
+compensator differential identities, and the scalar optical inequalities.
+The formal proofs use 183 directly verified Bernstein cells; redundant
+and shifted inequalities follow algebraically. For the structured tensor
+in Theorem II.6, Lean proves strict DEC through the positive pairing of every
+pair of nonzero future causal vectors, strict SEC on every nonzero future
+causal vector, a future timelike mixed-tensor eigenvector, and an explicit
+null witness for sharpness of the uniform flux bound.
+
+This is a kernel-checked formalization of the stated algebraic and local
+causal inequalities, not the full Lorentzian spacetime theorem. In
+particular, the generic degree-class reduction, continuous norm and mean
+estimates, curvature/Einstein-tensor identification, analytic uniformity,
+radial cutoffs, axis and horizon extension, and global causal and optical
+comparison proofs are not certified by Lean. The scalar transfer lemmas
+assume the relevant geometric estimates. The companion archive includes
+source, pinned dependencies, a reproducible build script, exact rational
+checks, and successful build and axiom-audit logs. No numerical sampling
+is used to establish the formal angular or cone inequalities.
+
+\clearpage
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}HORIZON ROTATION\quad\textcolor{accent}{/}\quad REFERENCES}
+\pdfbookmark[0]{References and data records}{shared-references}
+\head{REFERENCES}{Common bibliography and reproducibility records}
+{\footnotesize
+[1] C.\,A.\,R. Herdeiro and E. Radu, \emph{How fast can a black hole rotate?} \href{https://doi.org/10.1142/S0218271815440228}{(2015)}, \ax{1505.04189}.\\
+{}[2] Y. Peng and G. Liu, \emph{Photon-sphere circumference bounds black-hole orbital periods}, \ax{2612.07848v2} (2026).\\
+{}[3] H. Maeda and C. Mart\'inez, \emph{Energy conditions in arbitrary dimensions}, \href{https://doi.org/10.1093/ptep/ptaa009}{PTEP 043E02 (2020)}, \ax{1810.02487}.\\
+{}[4] Anonymous, \emph{How fast can a horizon rotate under the dominant energy condition?} \href{https://airr.science/papers/ARR-2026-469KDX4JZ79DGAMC/versions/v2/}{AIRR, v2 (2026)}.\par
+\smallskip
+{}[5] D. Taylor, \emph{Horizon rotation and photon-ring periods under four pointwise energy conditions}, Version 3, 22 December 2026. \href{https://github.com/DTaylor2027/horizon-rotation/releases/tag/v3}{GitHub release v3}; immutable source commit \href{https://github.com/DTaylor2027/horizon-rotation/commit/08199cf3ed953ddb2d1ea2df57a0ae41edcd528f}{08199cf}. Version 3 lists the associated replication-data record at \href{https://doi.org/10.7910/DVN/JJBAK1}{doi:10.7910/DVN/JJBAK1}.\par
+{}[6] P. Beltracchi and P. Gondolo, \emph{Physical interpretation of Newman--Janis rotating systems. I. A unique family of Kerr--Schild systems}, Eq. 4.2, \ax{2104.02255}.\par
+{}[7] R. Loewy and H. Schneider (1975), \emph{Positive operators on the n-dimensional ice cream cone}, Journal of Mathematical Analysis and Applications \textbf{49}, 375--392.\par
+{}[8] G. Bergqvist and J. M. M. Senovilla (2001), \emph{Null cone preserving maps, causal tensors and algebraic Rainich theory}, Classical and Quantum Gravity \textbf{18}, 5299--5325; \ax{gr-qc/0104090}.\par
+}
+\sub{Research record for Version 4}
+The title and authorship are those of Version 3. Its published source and PDF were retrieved from the public repository and matched its published SHA-256 manifest before integration. Part II incorporates the exact rational and symbolic archive and the successful Lean 4 build and dependency-audit logs dated 31 December 2026. The archive accompanying this version contains the Part II programs; the Part I replication materials remain separately identified by the Version 3 data record [5]. No claim is made that the archive assessment of the anonymous paper [4] applies to Version 3 or Version 4. The scope of each proof and the remaining verification limitations are stated in the corresponding part.
+\end{document}
